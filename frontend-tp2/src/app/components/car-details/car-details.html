@@ -29,6 +29,7 @@
               <div><dt>Status de uso</dt><dd><span class="status-pill" [class.used]="vehicle.statusUso === 'USADO'"><span></span>{{ statusName(vehicle.statusUso) }}</span></dd></div>
             </dl>
             <div class="detail-actions">
+              @if (vehicle.imagemUrl) {<a class="secondary-button" [href]="imageDownloadUrl(vehicle.id)">Baixar imagem</a>}
               <a class="primary-button" [routerLink]="['/carros/editar', vehicle.id]">Editar carro</a>
               <a class="secondary-button" [routerLink]="['/carros/excluir', vehicle.id]">Excluir carro</a>
             </div>

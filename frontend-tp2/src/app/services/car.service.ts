@@ -50,6 +50,10 @@ export class CarService {
     return this.http.delete<void>(`${this.apiUrl}/${id}/imagem`);
   }
 
+  imageDownloadUrl(id: number): string {
+    return `${this.apiUrl}/${id}/imagem/download`;
+  }
+
   update(id: number, carro: CarroPayload): Observable<void> {
     return this.http.put<void>(`${this.apiUrl}/${id}`, carro);
   }

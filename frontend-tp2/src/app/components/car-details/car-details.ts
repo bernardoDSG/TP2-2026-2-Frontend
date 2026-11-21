@@ -40,4 +40,8 @@ export class CarDetails {
   protected markImageUnavailable(): void {
     this.imageUnavailable.set(true);
   }
+
+  protected imageDownloadUrl(id: number): string {
+    return this.service.imageDownloadUrl(id);
+  }
 }
