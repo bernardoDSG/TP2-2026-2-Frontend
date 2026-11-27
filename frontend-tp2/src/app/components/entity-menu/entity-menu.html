@@ -2,14 +2,26 @@
   <div class="sidebar-brand"><span class="brand-symbol">V</span><div><strong>VELOCITY</strong><small>ELITE AUTOMOTIVE</small></div></div>
   <nav aria-label="Navegação administrativa">
     <a class="nav-item" routerLink="/carros" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Carros</a>
-    <a class="nav-item" routerLink="/clientes" routerLinkActive="active">Clientes</a>
-    <a class="nav-item" routerLink="/cores" routerLinkActive="active">Cores</a>
-    <a class="nav-item" routerLink="/marcas" routerLinkActive="active">Marcas</a>
-    <a class="nav-item" routerLink="/categorias" routerLinkActive="active">Categorias</a>
-    <a class="nav-item" routerLink="/enderecos/estados" routerLinkActive="active">Estados</a>
-    <a class="nav-item" routerLink="/enderecos/municipios" routerLinkActive="active">Municípios</a>
-    <a class="nav-item" routerLink="/patio" routerLinkActive="active">Mapa do pátio</a>
+    @if (auth.isAdmin()) {
+      <a class="nav-item" routerLink="/clientes" routerLinkActive="active">Clientes</a>
+      <a class="nav-item" routerLink="/cores" routerLinkActive="active">Cores</a>
+      <a class="nav-item" routerLink="/marcas" routerLinkActive="active">Marcas</a>
+      <a class="nav-item" routerLink="/categorias" routerLinkActive="active">Categorias</a>
+      <a class="nav-item" routerLink="/enderecos/estados" routerLinkActive="active">Estados</a>
+      <a class="nav-item" routerLink="/enderecos/municipios" routerLinkActive="active">Municípios</a>
+      <a class="nav-item" routerLink="/patio" routerLinkActive="active">Mapa do pátio</a>
+    }
   </nav>
+  <div class="account-control">
+    @if (sessionError()) {
+      <span role="alert">{{ sessionError() }}</span>
+    } @else if (auth.currentUser(); as user) {
+      <span>{{ user.nome || user.username }}</span>
+      <button type="button" (click)="auth.logout()">Sair</button>
+    } @else {
+      <a routerLink="/login">Entrar</a>
+    }
+  </div>
   <div class="theme-control" role="group" aria-label="Aparência">
     <span class="theme-label">Aparência</span>
     <div class="theme-buttons">

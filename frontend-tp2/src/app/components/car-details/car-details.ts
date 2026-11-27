@@ -4,6 +4,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Carro } from '../../models/car.model';
 import { CarService } from '../../services/car.service';
 import { EntityMenu } from '../entity-menu/entity-menu';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-car-details',
@@ -14,6 +15,7 @@ import { EntityMenu } from '../entity-menu/entity-menu';
 export class CarDetails {
   private readonly route = inject(ActivatedRoute);
   private readonly service = inject(CarService);
+  protected readonly auth = inject(AuthService);
   protected readonly car = signal<Carro | null>(null);
   protected readonly isLoading = signal(true);
   protected readonly imageUnavailable = signal(false);

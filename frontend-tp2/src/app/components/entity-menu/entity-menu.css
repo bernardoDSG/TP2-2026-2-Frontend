@@ -8,6 +8,9 @@ nav { display: grid; gap: 5px; }
 .nav-item { display: block; border-left: 2px solid transparent; padding: 12px; color: var(--muted); font: 500 12px 'Montserrat', sans-serif; text-decoration: none; transition: .2s ease; }
 .nav-item:hover, .nav-item.active { border-left-color: var(--blue); background: var(--surface-high); color: var(--text); }
 a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.account-control { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 20px; border-top: 1px solid var(--border); padding: 18px 12px 0; color: var(--muted); font-size: 11px; }
+.account-control a, .account-control button { border: 0; padding: 0; background: transparent; color: var(--blue); cursor: pointer; font: inherit; text-decoration: none; }
+.account-control [role="alert"] { color: var(--red); }
 @media (max-width: 700px) {
   .sidebar { flex: none; min-height: auto; border-right: 0; border-bottom: 1px solid var(--border); padding: 16px; }
   .sidebar-brand { padding: 0 0 16px; }

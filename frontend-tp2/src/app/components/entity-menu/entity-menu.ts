@@ -1,5 +1,6 @@
 import { ThemeService } from '../../services/theme.service';
-import { Component, inject } from '@angular/core';
+import { AuthService } from '../../services/auth.service';
+import { Component, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
@@ -10,4 +11,12 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 })
 export class EntityMenu {
   protected readonly theme = inject(ThemeService);
+  protected readonly auth = inject(AuthService);
+  protected readonly sessionError = signal('');
+
+  constructor() {
+    this.auth.loadUser().subscribe({
+      error: () => this.sessionError.set('Não foi possível verificar a sessão.'),
+    });
+  }
 }

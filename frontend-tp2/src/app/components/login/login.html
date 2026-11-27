@@ -1,0 +1,24 @@
+<main class="auth-page">
+  <section class="auth-card">
+    <a class="brand" routerLink="/carros" aria-label="Velocity - catálogo de veículos">VELOCITY</a>
+    <p class="eyebrow">Acesso seguro</p>
+    <h1>Entrar na sua conta</h1>
+    <p class="description">Entre com seu e-mail e senha para acessar sua conta.</p>
+    @if (registrationComplete) { <p class="success" role="status">Conta criada. Entre com seu e-mail e senha.</p> }
+    @if (errorMessage()) { <p class="error" role="alert">{{ errorMessage() }}</p> }
+    @if (isCheckingSession()) {
+      <p class="status" role="status">Verificando sessão...</p>
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="login()" novalidate>
+        <label class="form-field"><span>E-mail</span><input formControlName="email" type="email" autocomplete="username" maxlength="160" />
+          @if (form.controls.email.touched && form.controls.email.invalid) { <small class="field-error">Informe um e-mail válido.</small> }
+        </label>
+        <label class="form-field"><span>Senha</span><input formControlName="senha" type="password" autocomplete="current-password" maxlength="72" />
+          @if (form.controls.senha.touched && form.controls.senha.invalid) { <small class="field-error">Informe sua senha.</small> }
+        </label>
+        <button type="submit" class="primary-button" [disabled]="isSubmitting()">{{ isSubmitting() ? 'Entrando...' : 'Entrar' }}</button>
+      </form>
+      <p class="register-link">Ainda não tem uma conta? <a routerLink="/cadastro">Cadastre-se</a></p>
+    }
+  </section>
+</main>

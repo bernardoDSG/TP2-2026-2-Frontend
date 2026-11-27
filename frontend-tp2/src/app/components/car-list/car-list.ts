@@ -7,6 +7,7 @@ import { EntityMenu } from '../entity-menu/entity-menu';
 import { Carro } from '../../models/car.model';
 import { StatusUso } from '../../models/status-uso.model';
 import { CarService } from '../../services/car.service';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-car-list',
@@ -17,6 +18,7 @@ import { CarService } from '../../services/car.service';
 export class CarList {
   private readonly route = inject(ActivatedRoute);
   private readonly service = inject(CarService);
+  protected readonly auth = inject(AuthService);
   private readonly catalogCars = signal<Carro[]>(this.route.snapshot.data['cars']);
   protected readonly statuses = this.route.snapshot.data['statuses'] as StatusUso[];
   protected readonly cars = signal<Carro[]>(this.catalogCars());

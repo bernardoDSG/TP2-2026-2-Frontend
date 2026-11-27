@@ -2,6 +2,24 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.8.
 
+## Authentication
+
+The Angular application provides its own login and registration forms. It sends
+credentials only to the Quarkus backend; the backend authenticates with
+Keycloak and keeps access/refresh tokens in HttpOnly cookies. Angular never
+calls Keycloak APIs or reads/stores tokens. Public users can browse the car
+catalog; management routes require the `ADMIN` role. New registrations are
+assigned `CLIENTE` by the backend.
+
+Before starting Angular, provision and start Keycloak and Quarkus using the
+[backend setup guide](../../TP2-2026-2-Backend/docs/COMO_EXECUTAR_PROJETO.md).
+The local API and frontend defaults are `http://localhost:8080` and
+`http://localhost:4200`.
+
+The local authentication flow uses OIDC Direct Access Grant to support the
+project-owned login form. This flow is less recommended for production than
+Authorization Code with PKCE; production deployments must use HTTPS.
+
 ## Development server
 
 To start a local development server, run:

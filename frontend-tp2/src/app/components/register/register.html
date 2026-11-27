@@ -1,0 +1,25 @@
+<main class="auth-page">
+  <section class="auth-card">
+    <a class="brand" routerLink="/carros" aria-label="Velocity - catálogo de veículos">VELOCITY</a>
+    <p class="eyebrow">Nova conta de cliente</p>
+    <h1>Crie sua conta</h1>
+    <p class="description">Seus dados de acesso são armazenados e protegidos pelo Keycloak.</p>
+    <form [formGroup]="form" (ngSubmit)="register()" novalidate>
+      <label class="form-field"><span>Nome completo</span><input formControlName="nome" autocomplete="name" maxlength="120" />
+        @if (form.controls.nome.touched && form.controls.nome.invalid) { <small class="field-error">Informe seu nome (até 120 caracteres).</small> }
+      </label>
+      <label class="form-field"><span>E-mail</span><input formControlName="email" type="email" autocomplete="email" maxlength="160" />
+        @if (form.controls.email.touched && form.controls.email.invalid) { <small class="field-error">Informe um e-mail válido.</small> }
+      </label>
+      <label class="form-field"><span>Senha</span><input formControlName="senha" type="password" autocomplete="new-password" />
+        @if (form.controls.senha.touched && form.controls.senha.invalid) { <small class="field-error">A senha deve ter entre 12 e 72 caracteres.</small> }
+      </label>
+      <label class="form-field"><span>Confirme a senha</span><input formControlName="confirmacao" type="password" autocomplete="new-password" />
+        @if (form.controls.confirmacao.touched && (form.controls.confirmacao.invalid || form.hasError('passwordsMismatch'))) { <small class="field-error">As senhas devem ser iguais.</small> }
+      </label>
+      @if (errorMessage()) { <p class="error" role="alert">{{ errorMessage() }}</p> }
+      <button type="submit" class="primary-button" [disabled]="isSaving()">{{ isSaving() ? 'Criando conta...' : 'Criar conta' }}</button>
+    </form>
+    <p class="register-link">Já tem uma conta? <a routerLink="/login">Entrar</a></p>
+  </section>
+</main>
