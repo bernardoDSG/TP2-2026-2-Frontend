@@ -1,4 +1,3 @@
-import { ThemeService } from '../../services/theme.service';
 import { AuthService } from '../../services/auth.service';
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
@@ -10,7 +9,6 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   styleUrl: './entity-menu.css',
 })
 export class EntityMenu {
-  protected readonly theme = inject(ThemeService);
   protected readonly auth = inject(AuthService);
   protected readonly sessionError = signal('');
 

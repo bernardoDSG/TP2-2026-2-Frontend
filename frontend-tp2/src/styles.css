@@ -1,20 +1,21 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Material+Symbols+Outlined:FILL,wght@0..1,100..700&family=Montserrat:wght@600;700;800&display=swap');
 
 :root {
-	--surface: #051424;
-	--surface-lowest: #010f1f;
-	--surface-low: #0d1c2d;
-	--surface-container: #122131;
-	--surface-high: #1c2b3c;
-	--surface-highest: #273647;
-	--text: #d4e4fa;
-	--text-muted: #c6c6ca;
-	--outline: #45474a;
-	--blue: #b4c5ff;
+	color-scheme: light;
+	--surface: #f4f7fb;
+	--surface-lowest: #ffffff;
+	--surface-low: #f0f4f9;
+	--surface-container: #ffffff;
+	--surface-high: #e9eff7;
+	--surface-highest: #dce6f2;
+	--text: #17283d;
+	--text-muted: #4b5c70;
+	--outline: #8995a5;
+	--blue: #174caa;
 	--blue-strong: #0053db;
-	--blue-text: #002a78;
-	--red: #ffb3b6;
-	--red-strong: #f12c52;
+	--blue-text: #ffffff;
+	--red: #a71932;
+	--red-strong: #b4233c;
 	font-family: 'Inter', sans-serif;
 	color: var(--text);
 	background: var(--surface);
@@ -26,50 +27,8 @@ body { background: var(--surface); }
 button, input { font: inherit; }
 
 :root {
-  color-scheme: dark;
-  --surface-container-high: var(--surface-high);
-  --border: #273647;
-  --muted: #8f9094;
-  --text-subtle: #5d5e62;
-  --text-caption: #a5a7ad;
-  --blue-hover: #dbe1ff;
-  --success-text: #a5e8c5;
-  --success: #74d6a3;
-  --success-halo: #74d6a320;
-  --blue-soft: #0053db40;
-  --success-soft: #28694b40;
-  --danger-soft: #92002840;
-  --danger-surface: #320008;
-  --focus-glow: #b4c5ff66;
-  --danger-button-text: #40000c;
-  --danger-border: #7e3640;
-  --danger-text: #ffb3b6;
-  --danger-panel: #401d2a;
-  --success-border: #28694b;
-  --success-panel: #15332a;
-  --map-surface: #0b1928;
-  --slot-border: #347153;
-  --warning-border: #8d642c;
-  --warning-panel: #3a2c18;
-  --warning: #e7b860;
-  --topbar: rgba(1,15,31,.8);
-}
-
-:root[data-theme="light"] {
   color-scheme: light;
-  --surface: #f4f7fb;
-  --surface-lowest: #ffffff;
-  --surface-low: #f0f4f9;
-  --surface-container: #ffffff;
-  --surface-high: #e9eff7;
-  --surface-highest: #dce6f2;
-  --text: #17283d;
-  --text-muted: #4b5c70;
-  --blue: #174caa;
-  --blue-strong: #0053db;
-  --blue-text: #ffffff;
-  --red: #a71932;
-  --red-strong: #b4233c;
+  --surface-container-high: var(--surface-high);
   --border: #c7d2e0;
   --muted: #536174;
   --text-subtle: #626c7a;
@@ -94,6 +53,5 @@ button, input { font: inherit; }
   --warning-border: #b18a41;
   --warning-panel: #fff3d9;
   --warning: #936000;
-  --outline: #8995a5;
   --topbar: rgba(255,255,255,.9);
 }
