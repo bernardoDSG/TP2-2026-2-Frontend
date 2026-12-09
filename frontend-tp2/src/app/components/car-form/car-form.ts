@@ -42,6 +42,7 @@ export class CarForm implements OnDestroy {
     corId: [0, Validators.required],
     marcaId: [0, [Validators.required, Validators.min(1)]],
     categoriaId: [0, [Validators.required, Validators.min(1)]],
+    preco: [1, [Validators.required, Validators.min(0.01)]],
   });
 
   constructor() {
@@ -54,6 +55,7 @@ export class CarForm implements OnDestroy {
             corId: car.corId,
             marcaId: car.marcaId,
             categoriaId: car.categoriaId,
+            preco: car.preco,
           });
           this.currentImageUrl.set(car.imagemUrl);
         },
@@ -114,6 +116,7 @@ export class CarForm implements OnDestroy {
       corId: this.form.controls.corId.value,
       marcaId: this.form.controls.marcaId.value,
       categoriaId: this.form.controls.categoriaId.value,
+      preco: Number(this.form.controls.preco.value),
     };
     this.isSaving.set(true);
     let request$: Observable<void>;

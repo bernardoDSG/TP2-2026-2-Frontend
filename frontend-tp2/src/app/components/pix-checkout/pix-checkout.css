@@ -1,0 +1,90 @@
+.pix-panel {
+  display: grid;
+  grid-template-columns: minmax(240px, .8fr) minmax(320px, 1.2fr);
+  gap: 32px;
+  max-width: 920px;
+  margin: 0 auto;
+  border: 1px solid var(--border);
+  padding: 28px;
+  background: var(--surface-container);
+  color: var(--text);
+}
+
+.pix-order-summary h2 {
+  margin: 0 0 16px;
+}
+
+.pix-amount {
+  color: var(--blue);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.pix-status {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.pix-paid {
+  color: var(--success-text);
+}
+
+.pix-instructions,
+.pix-success,
+.pix-error {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+}
+
+.pix-qr {
+  width: min(280px, 100%);
+  aspect-ratio: 1;
+  border: 1px solid var(--border);
+  background: white;
+  padding: 10px;
+}
+
+.pix-copy-label {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pix-instructions textarea {
+  width: 100%;
+  min-height: 84px;
+  resize: vertical;
+  border: 1px solid var(--border);
+  padding: 10px;
+  background: var(--surface-low);
+  color: var(--text);
+  font: 11px 'JetBrains Mono', monospace;
+}
+
+.pix-waiting {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.pix-warning {
+  border-left: 3px solid var(--blue);
+  padding: 10px 12px;
+  background: var(--surface-low);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.pix-error {
+  color: var(--red);
+}
+
+.pix-success .material-symbol {
+  color: var(--success);
+  font-size: 40px;
+}
+
+@media (max-width: 720px) {
+  .pix-panel {
+    grid-template-columns: 1fr;
+  }
+}

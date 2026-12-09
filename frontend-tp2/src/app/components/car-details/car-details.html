@@ -27,12 +27,16 @@
               <div><dt>Categoria</dt><dd>{{ vehicle.categoriaNome }}</dd></div>
               <div><dt>Cor</dt><dd>{{ vehicle.corNome }} - {{ vehicle.tonalidade }}</dd></div>
               <div><dt>Status de uso</dt><dd><span class="status-pill" [class.used]="vehicle.statusUso === 'USADO'"><span></span>{{ statusName(vehicle.statusUso) }}</span></dd></div>
+              <div><dt>Preço</dt><dd>{{ vehicle.preco | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</dd></div>
+              <div><dt>Disponibilidade</dt><dd>{{ vehicle.statusVenda === 'DISPONIVEL' ? 'Disponível' : vehicle.statusVenda === 'RESERVADO' ? 'Reservado para pagamento' : 'Vendido' }}</dd></div>
             </dl>
             <div class="detail-actions">
               @if (vehicle.imagemUrl) {<a class="secondary-button" [href]="imageDownloadUrl(vehicle.id)">Baixar imagem</a>}
               @if (auth.isAdmin()) {
                 <a class="primary-button" [routerLink]="['/carros/editar', vehicle.id]">Editar carro</a>
                 <a class="secondary-button" [routerLink]="['/carros/excluir', vehicle.id]">Excluir carro</a>
+              } @else if (vehicle.statusVenda === 'DISPONIVEL') {
+                <a class="primary-button" [routerLink]="['/checkout', vehicle.id]">Pagar com Pix</a>
               }
             </div>
           </div>

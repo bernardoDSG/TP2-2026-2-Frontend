@@ -12,6 +12,8 @@ export interface Carro {
   corNome: string;
   tonalidade: string;
   imagemUrl: string | null;
+  preco: number;
+  statusVenda: 'DISPONIVEL' | 'RESERVADO' | 'VENDIDO';
 }
 
 export interface CarroPayload {
@@ -20,4 +22,5 @@ export interface CarroPayload {
   corId: number;
   marcaId: number;
   categoriaId: number;
+  preco: number;
 }

@@ -1,0 +1,59 @@
+<main class="admin-shell">
+  <app-entity-menu />
+  <section class="content-area">
+    <header class="topbar"><div><strong>Pagamento Pix</strong></div></header>
+    <div class="content-inner">
+      <section class="page-heading">
+        <div><p class="eyebrow">Compra / Pagamento</p><h1>Finalize sua compra</h1></div>
+        <a class="secondary-button" routerLink="/carros">Voltar ao catálogo</a>
+      </section>
+
+      @if (isLoading()) {
+        <section class="pix-panel" aria-live="polite">Preparando seu QR Code Pix...</section>
+      } @else if (errorMessage() && !compra()) {
+        <section class="pix-panel" role="alert">
+          <p class="pix-error">{{ errorMessage() }}</p>
+          <button class="primary-button" type="button" (click)="retry()">Tentar novamente</button>
+        </section>
+      } @else if (compra(); as order) {
+        <section class="pix-panel">
+          <div class="pix-order-summary">
+            <p class="eyebrow">Compra #{{ order.id }}</p>
+            <h2>{{ order.carroNome }}</h2>
+            <p class="pix-amount">{{ order.valor | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</p>
+            <p class="pix-status" [class.pix-paid]="order.status === 'PAGA'" aria-live="polite">{{ formatStatus(order.status) }}</p>
+          </div>
+
+          @if (order.status === 'AGUARDANDO_PAGAMENTO') {
+            <div class="pix-instructions">
+              <p>Abra o aplicativo do seu banco, escolha pagar com Pix e escaneie o QR Code.</p>
+              @if (qrImage()) {
+                <img class="pix-qr" [src]="qrImage()" alt="QR Code Pix para pagamento" />
+              }
+              @if (order.pixCopiaECola) {
+                <label class="pix-copy-label" for="pix-copy-code">Ou copie o código Pix</label>
+                <textarea id="pix-copy-code" readonly [value]="order.pixCopiaECola"></textarea>
+                <button class="primary-button" type="button" (click)="copyPixCode()">{{ copied() ? 'Código copiado' : 'Copiar código Pix' }}</button>
+              }
+              <p class="pix-waiting">Referência Pix: {{ order.pixTxid }}</p>
+              <p class="pix-warning">Este QR Pix estático não expira automaticamente. A reserva e a confirmação são manuais: o administrador só aprovará após verificar o crédito no extrato da conta Nubank PJ. Comprovantes enviados pelo cliente não confirmam o pagamento.</p>
+              <button class="secondary-button" type="button" (click)="refreshStatus()">Atualizar status</button>
+            </div>
+          } @else if (order.status === 'PAGA') {
+            <div class="pix-success" role="status">
+              <span class="material-symbol">check_circle</span>
+              <p>Pagamento confirmado. O veículo foi marcado como vendido.</p>
+              <a class="primary-button" routerLink="/carros">Voltar ao catálogo</a>
+            </div>
+          } @else {
+            <div class="pix-error" role="status">
+              <p>Esta reserva foi cancelada. O QR Pix estático não pode ser revogado: não faça o pagamento. Se você já pagou, entre em contato com o administrador para conferência e eventual devolução.</p>
+              <a class="secondary-button" routerLink="/carros">Voltar ao catálogo</a>
+            </div>
+          }
+          @if (errorMessage()) {<p class="pix-error" role="alert">{{ errorMessage() }}</p>}
+        </section>
+      }
+    </div>
+  </section>
+</main>

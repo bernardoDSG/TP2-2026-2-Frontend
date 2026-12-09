@@ -33,6 +33,7 @@ export class AuthService {
 
   readonly currentUser = this.userState.asReadonly();
   readonly isAdmin = computed(() => this.userState()?.roles.includes('ADMIN') ?? false);
+  readonly isCliente = computed(() => this.userState()?.roles.includes('CLIENTE') ?? false);
 
   loadUser(): Observable<AuthenticatedUser | null> {
     if (this.loadedState()) return of(this.userState());

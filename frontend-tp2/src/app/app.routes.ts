@@ -27,9 +27,13 @@ import { YardMap } from './components/yard-map/yard-map';
 import { Login } from './components/login/login';
 import { Register } from './components/register/register';
 import { Forbidden } from './components/forbidden/forbidden';
+import { PixCheckout } from './components/pix-checkout/pix-checkout';
+import { PurchaseReview } from './components/purchase-review/purchase-review';
+import { MyPurchases } from './components/my-purchases/my-purchases';
 import { authGuard, roleGuard } from './guards/auth.guard';
 
 const adminOnly = { canActivate: [authGuard, roleGuard], data: { roles: ['ADMIN'] } };
+const customerOnly = { canActivate: [authGuard, roleGuard], data: { roles: ['CLIENTE'] } };
 
 export const routes: Routes = [
 	{ path: 'login', component: Login },
@@ -39,6 +43,9 @@ export const routes: Routes = [
 	{ path: 'carros', component: CarList, resolve: { cars: carsResolver, statuses: statusUsosResolver } },
 	{ path: 'carros/cadastro', component: CarForm, ...adminOnly, resolve: { colors: colorsResolver, marcas: marcasResolver, categorias: categoriasResolver, statuses: statusUsosResolver } },
 	{ path: 'carros/detalhes/:id', component: CarDetails },
+	{ path: 'checkout/:carroId', component: PixCheckout, canActivate: [authGuard, roleGuard], data: { roles: ['CLIENTE'] } },
+	{ path: 'meus-pedidos', component: MyPurchases, ...customerOnly },
+	{ path: 'compras/pendentes', component: PurchaseReview, ...adminOnly },
 	{ path: 'carros/editar/:id', component: CarForm, ...adminOnly, resolve: { colors: colorsResolver, marcas: marcasResolver, categorias: categoriasResolver, statuses: statusUsosResolver } },
 	{ path: 'carros/excluir/:id', component: CarDelete, ...adminOnly },
 	{ path: 'clientes', component: CustomerList, ...adminOnly },
