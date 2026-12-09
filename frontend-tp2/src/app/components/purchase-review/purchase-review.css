@@ -15,8 +15,12 @@
   line-height: 1.5;
 }
 
-.review-notice { color: var(--success-text); }
-.review-error { color: var(--red); }
+.review-notice {
+  color: var(--success-text);
+}
+.review-error {
+  color: var(--red);
+}
 
 .purchase-list {
   display: grid;

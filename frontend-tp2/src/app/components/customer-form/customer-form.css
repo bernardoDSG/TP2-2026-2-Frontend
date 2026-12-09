@@ -44,7 +44,9 @@
 .address-entry legend {
   padding: 0 6px;
   color: var(--text);
-  font: 600 12px 'Montserrat', sans-serif;
+  font:
+    600 12px 'Montserrat',
+    sans-serif;
 }
 
 .address-remove {
@@ -78,7 +80,7 @@
 
 .lookup-button:disabled {
   cursor: wait;
-  opacity: .6;
+  opacity: 0.6;
 }
 
 .customer-form .form-message {

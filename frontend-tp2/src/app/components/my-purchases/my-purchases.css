@@ -13,7 +13,9 @@
   gap: 12px;
 }
 
-.orders-error { color: var(--red); }
+.orders-error {
+  color: var(--red);
+}
 
 .orders-list {
   display: grid;

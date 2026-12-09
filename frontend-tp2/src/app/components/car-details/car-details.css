@@ -1,6 +1,6 @@
 .detail-panel {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
   gap: 32px;
   border: 1px solid var(--border);
   padding: 28px;
@@ -47,7 +47,7 @@
 
 .detail-fields > div {
   display: grid;
-  grid-template-columns: minmax(110px, .7fr) 1fr;
+  grid-template-columns: minmax(110px, 0.7fr) 1fr;
   gap: 16px;
   border-bottom: 1px solid var(--border);
   padding: 15px 0;
@@ -55,7 +55,9 @@
 
 .detail-fields dt {
   color: var(--text-muted);
-  font: 10px 'JetBrains Mono', monospace;
+  font:
+    10px 'JetBrains Mono',
+    monospace;
   text-transform: uppercase;
 }
 
@@ -102,7 +104,9 @@
   border: 1px solid var(--outline);
   padding: 13px 18px;
   color: var(--text);
-  font: 600 11px 'Montserrat', sans-serif;
+  font:
+    600 11px 'Montserrat',
+    sans-serif;
   text-decoration: none;
 }
 
