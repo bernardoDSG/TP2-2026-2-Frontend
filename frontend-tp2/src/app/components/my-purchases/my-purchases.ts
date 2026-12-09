@@ -32,14 +32,14 @@ export class MyPurchases {
       finalize(() => this.loading.set(false)),
     ).subscribe({
       next: (purchases) => this.purchases.set(purchases),
-      error: () => this.errorMessage.set('Não foi possível carregar seus pedidos. Tente novamente.'),
+      error: () => this.errorMessage.set('Não foi possível carregar suas reservas. Tente novamente.'),
     });
   }
 
   protected statusLabel(status: MinhaCompra['status']): string {
     switch (status) {
       case 'PAGA': return 'Pagamento confirmado';
-      case 'CANCELADA': return 'Pedido cancelado';
+      case 'CANCELADA': return 'Reserva cancelada';
       default: return 'Aguardando pagamento';
     }
   }

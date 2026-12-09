@@ -45,6 +45,19 @@
   font-size: 18px;
 }
 
+.purchase-status {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 5px 9px;
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.purchase-paid {
+  color: var(--success-text);
+}
+
 .purchase-heading strong {
   font-size: 20px;
   color: var(--blue);

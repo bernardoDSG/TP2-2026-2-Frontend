@@ -4,16 +4,16 @@
     <header class="topbar"><div><strong>Área do cliente</strong></div></header>
     <div class="content-inner">
       <section class="page-heading">
-        <div><p class="eyebrow">Cliente / Histórico</p><h1>Meus pedidos</h1></div>
+        <div><p class="eyebrow">Cliente / Histórico</p><h1>Minhas reservas</h1></div>
         <button class="secondary-button" type="button" (click)="load()" [disabled]="loading()">Atualizar</button>
       </section>
 
       @if (errorMessage()) { <p class="orders-error" role="alert">{{ errorMessage() }}</p> }
       @if (loading()) {
-        <section class="orders-empty" aria-live="polite">Carregando seus pedidos...</section>
+        <section class="orders-empty" aria-live="polite">Carregando suas reservas...</section>
       } @else if (purchases().length === 0) {
         <section class="orders-empty">
-          <p>Você ainda não fez nenhum pedido.</p>
+          <p>Você ainda não fez nenhuma reserva.</p>
           <a class="primary-button" routerLink="/carros">Explorar veículos</a>
         </section>
       } @else {
@@ -21,7 +21,7 @@
           @for (purchase of purchases(); track purchase.id) {
             <article class="order-card">
               <div class="order-heading">
-                <div><p class="eyebrow">Pedido #{{ purchase.id }}</p><h2>{{ purchase.carroNome }}</h2></div>
+                <div><p class="eyebrow">Reserva #{{ purchase.id }}</p><h2>{{ purchase.carroNome }}</h2></div>
                 <span class="order-status" [class.order-paid]="purchase.status === 'PAGA'">{{ statusLabel(purchase.status) }}</span>
               </div>
               <div class="order-details">

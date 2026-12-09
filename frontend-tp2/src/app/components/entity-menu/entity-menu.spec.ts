@@ -44,7 +44,7 @@ describe('EntityMenu', () => {
     expect(host.querySelector('.theme-button')).toBeNull();
   });
 
-  it('hides customer orders from administrators who also have the customer role', async () => {
+  it('shows only admin reservations to administrators who also have the customer role', async () => {
     const fixture = createMenu({
       subject: 'admin',
       username: 'admin@example.com',
@@ -56,10 +56,12 @@ describe('EntityMenu', () => {
     fixture.detectChanges();
 
     const links = [...(fixture.nativeElement as HTMLElement).querySelectorAll('.nav-item')];
-    expect(links.some((link) => link.textContent?.trim() === 'Meus pedidos')).toBe(false);
+    const reservations = links.filter((link) => link.textContent?.trim() === 'Reservas');
+    expect(reservations).toHaveLength(1);
+    expect(reservations[0].getAttribute('href')).toBe('/compras/pendentes');
   });
 
-  it('keeps customer orders visible to customers', async () => {
+  it('shows customer reservations to customers', async () => {
     const fixture = createMenu({
       subject: 'customer',
       username: 'cliente@example.com',
@@ -71,6 +73,8 @@ describe('EntityMenu', () => {
     fixture.detectChanges();
 
     const links = [...(fixture.nativeElement as HTMLElement).querySelectorAll('.nav-item')];
-    expect(links.some((link) => link.textContent?.trim() === 'Meus pedidos')).toBe(true);
+    const reservations = links.filter((link) => link.textContent?.trim() === 'Reservas');
+    expect(reservations).toHaveLength(1);
+    expect(reservations[0].getAttribute('href')).toBe('/meus-pedidos');
   });
 });

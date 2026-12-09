@@ -3,10 +3,10 @@
   <nav aria-label="Navegação principal">
     <a class="nav-item" routerLink="/carros" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Carros</a>
     @if (auth.isCliente() && !auth.isAdmin()) {
-      <a class="nav-item" routerLink="/meus-pedidos" routerLinkActive="active">Meus pedidos</a>
+      <a class="nav-item" routerLink="/meus-pedidos" routerLinkActive="active">Reservas</a>
     }
     @if (auth.isAdmin()) {
-      <a class="nav-item" routerLink="/compras/pendentes" routerLinkActive="active">Compras Pix</a>
+      <a class="nav-item" routerLink="/compras/pendentes" routerLinkActive="active">Reservas</a>
       <a class="nav-item" routerLink="/clientes" routerLinkActive="active">Clientes</a>
       <a class="nav-item" routerLink="/cores" routerLinkActive="active">Cores</a>
       <a class="nav-item" routerLink="/marcas" routerLinkActive="active">Marcas</a>

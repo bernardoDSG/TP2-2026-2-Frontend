@@ -13,9 +13,9 @@ export interface Compra {
   criadaEm: string;
 }
 
-export interface CompraPendente {
+export interface CompraAdmin {
   id: number;
-  status: 'AGUARDANDO_PAGAMENTO';
+  status: 'AGUARDANDO_PAGAMENTO' | 'PAGA';
   valor: number;
   carroNome: string;
   compradorEmail: string;
@@ -58,8 +58,8 @@ export class PurchaseService {
     return this.http.get<MinhaCompra[]>(`${API_BASE_URL}/compras/minhas`);
   }
 
-  listPending(): Observable<CompraPendente[]> {
-    return this.http.get<CompraPendente[]>(`${API_BASE_URL}/compras/pendentes`);
+  listForAdmin(): Observable<CompraAdmin[]> {
+    return this.http.get<CompraAdmin[]>(`${API_BASE_URL}/compras/admin`);
   }
 
   confirm(id: number): Observable<CompraAdminAction> {
