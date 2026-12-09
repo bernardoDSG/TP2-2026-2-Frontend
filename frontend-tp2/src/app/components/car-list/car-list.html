@@ -1,11 +1,205 @@
 <main class="admin-shell">
   <app-entity-menu />
-  <section class="content-area"><header class="topbar"><div><strong>Carros cadastrados</strong></div></header><div class="content-inner">
-    <section class="page-heading"><div><h1>Carros cadastrados</h1></div>@if (auth.isAdmin()) {<a class="primary-button" routerLink="/carros/cadastro"><span>+</span> Cadastrar carro</a>}</section>
-    <section class="inventory-panel"><div class="panel-heading"><div><h2>Todos os carros</h2><p>{{ filteredCars().length }} resultados encontrados</p></div><label class="page-size">Itens por página<select [value]="itemsPerPage()" (change)="setItemsPerPage($any($event.target).value)"><option value="5">5</option><option value="10">10</option><option value="25">25</option><option value="50">50</option></select></label></div><div class="filters"><label class="filter-field"><span>Nome do carro</span><input #name type="search" placeholder="Buscar por nome" (input)="setNameFilter(name.value)" /></label><label class="filter-field"><span>Cor</span><select #color [value]="colorFilter()" (change)="setColorFilter(color.value)"><option value="">Todas as cores</option>@for (availableColor of availableColors(); track availableColor.id) {<option [value]="availableColor.id">{{ availableColor.nome }}</option>}</select></label><label class="filter-field"><span>Marca</span><select #brand [value]="brandFilter()" (change)="setBrandFilter(brand.value)"><option value="">Todas as marcas</option>@for (availableBrand of availableBrands(); track availableBrand.id) {<option [value]="availableBrand.id">{{ availableBrand.nome }}</option>}</select></label><label class="filter-field"><span>Categoria</span><select #category [value]="categoryFilter()" (change)="setCategoryFilter(category.value)"><option value="">Todas as categorias</option>@for (availableCategory of availableCategories(); track availableCategory.id) {<option [value]="availableCategory.id">{{ availableCategory.nome }}</option>}</select></label><label class="filter-field"><span>Status de uso</span><select #status [value]="statusFilter()" (change)="setStatusFilter(status.value)"><option value="">Todos os status</option>@for (statusUso of statuses; track statusUso.id) {<option [value]="statusUso.id">{{ statusUso.nome }}</option>}</select></label></div>
-      @if (errorMessage()) {<p class="alert">{{ errorMessage() }}</p>}
-      <div class="table-wrap"><table><thead><tr><th>Carro</th><th>ID</th><th>Marca</th><th>Categoria</th><th>Cor</th><th>Status de uso</th><th>Disponibilidade</th><th>Preço</th>@if (auth.isAdmin()) {<th class="actions-heading">Ações</th>}</tr></thead><tbody>@for (car of visibleCars(); track car.id) {<tr><td><a class="vehicle-link" [routerLink]="['/carros/detalhes', car.id]"><div class="vehicle-cell">@if (hasImage(car)) {<img class="vehicle-thumb vehicle-photo" [src]="'http://localhost:8080' + car.imagemUrl" [alt]="'Foto de ' + car.nome" (error)="markImageUnavailable(car.id)" />} @else {<span class="vehicle-thumb vehicle-photo-placeholder material-symbol">directions_car</span>}<strong>{{ car.nome }}</strong></div></a></td><td class="muted-cell">#{{ car.id }}</td><td>{{ car.marcaNome }}</td><td>{{ car.categoriaNome }}</td><td>{{ colorLabel(car) }}</td><td><span class="status-pill" [class.used]="car.statusUso === 'USADO'"><span></span>{{ statusName(car) }}</span></td><td>{{ car.statusVenda === 'DISPONIVEL' ? 'Disponível' : car.statusVenda === 'RESERVADO' ? 'Reservado' : 'Vendido' }}</td><td>{{ car.preco | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</td>@if (auth.isAdmin()) {<td><div class="row-actions"><a [routerLink]="['/carros/editar', car.id]" aria-label="Editar carro" title="Editar"><span class="material-symbol">edit</span></a><a [routerLink]="['/carros/excluir', car.id]" aria-label="Excluir carro" title="Excluir"><span class="material-symbol">delete</span></a></div></td>}</tr>} @empty {<tr><td [attr.colspan]="auth.isAdmin() ? 9 : 8" class="empty-state"><span class="material-symbol">directions_car</span><strong>Nenhum carro encontrado</strong></td></tr>}</tbody></table></div>
-      <div class="pagination"><span>Pagina {{ currentPage() }} de {{ totalPages() }}</span><div><button type="button" (click)="previousPage()" [disabled]="currentPage() === 1" aria-label="Pagina anterior"><span class="material-symbol">chevron_left</span></button><button type="button" (click)="nextPage()" [disabled]="currentPage() === totalPages()" aria-label="Proxima pagina"><span class="material-symbol">chevron_right</span></button></div></div>
-    </section>
-  </div></section>
+  <section class="content-area">
+    <header class="topbar">
+      <div><strong>Catálogo de veículos</strong></div>
+    </header>
+    <div class="content-inner">
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">VELOCITY · AUTOMOTIVE</p>
+          <h1>Encontre seu próximo carro</h1>
+          <p>Explore nossa seleção e descubra seu próximo destino.</p>
+        </div>
+        @if (auth.isAdmin()) {
+          <a class="primary-button" routerLink="/carros/cadastro">
+            <span class="material-symbol" aria-hidden="true">add</span>
+            Cadastrar carro
+          </a>
+        }
+      </section>
+
+      <section class="inventory-panel catalog-panel">
+        <div class="panel-heading catalog-heading">
+          <div>
+            <h2>Todos os veículos</h2>
+            <p>{{ filteredCars().length }} veículos encontrados</p>
+          </div>
+          <label class="page-size">
+            <span>Itens por página</span>
+            <select [value]="itemsPerPage()" (change)="setItemsPerPage($any($event.target).value)">
+              <option value="5">5</option>
+              <option value="10">10</option>
+              <option value="25">25</option>
+              <option value="50">50</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="filters">
+          <label class="filter-field">
+            <span>Nome do carro</span>
+            <input
+              #name
+              type="search"
+              placeholder="Buscar por nome"
+              (input)="setNameFilter(name.value)"
+            />
+          </label>
+          <label class="filter-field">
+            <span>Cor</span>
+            <select #color [value]="colorFilter()" (change)="setColorFilter(color.value)">
+              <option value="">Todas as cores</option>
+              @for (availableColor of availableColors(); track availableColor.id) {
+                <option [value]="availableColor.id">{{ availableColor.nome }}</option>
+              }
+            </select>
+          </label>
+          <label class="filter-field">
+            <span>Marca</span>
+            <select #brand [value]="brandFilter()" (change)="setBrandFilter(brand.value)">
+              <option value="">Todas as marcas</option>
+              @for (availableBrand of availableBrands(); track availableBrand.id) {
+                <option [value]="availableBrand.id">{{ availableBrand.nome }}</option>
+              }
+            </select>
+          </label>
+          <label class="filter-field">
+            <span>Categoria</span>
+            <select
+              #category
+              [value]="categoryFilter()"
+              (change)="setCategoryFilter(category.value)"
+            >
+              <option value="">Todas as categorias</option>
+              @for (availableCategory of availableCategories(); track availableCategory.id) {
+                <option [value]="availableCategory.id">{{ availableCategory.nome }}</option>
+              }
+            </select>
+          </label>
+          <label class="filter-field">
+            <span>Status de uso</span>
+            <select #status [value]="statusFilter()" (change)="setStatusFilter(status.value)">
+              <option value="">Todos os status</option>
+              @for (statusUso of statuses; track statusUso.id) {
+                <option [value]="statusUso.id">{{ statusUso.nome }}</option>
+              }
+            </select>
+          </label>
+        </div>
+
+        @if (errorMessage()) {
+          <p class="alert" role="alert">{{ errorMessage() }}</p>
+        }
+
+        <div class="vehicle-grid">
+          @for (car of visibleCars(); track car.id) {
+            <article class="vehicle-card">
+              <a
+                class="vehicle-card-main"
+                [routerLink]="['/carros/detalhes', car.id]"
+                [attr.aria-label]="'Ver detalhes de ' + car.nome"
+              >
+                <div class="vehicle-card-media">
+                  @if (hasImage(car)) {
+                    <img
+                      [src]="'http://localhost:8080' + car.imagemUrl"
+                      [alt]="'Foto de ' + car.nome"
+                      loading="lazy"
+                      (error)="markImageUnavailable(car.id)"
+                    />
+                  } @else {
+                    <span class="vehicle-placeholder material-symbol" aria-hidden="true"
+                      >directions_car</span
+                    >
+                  }
+                  <span
+                    class="availability-badge"
+                    [class.reserved]="car.statusVenda === 'RESERVADO'"
+                    [class.sold]="car.statusVenda === 'VENDIDO'"
+                  >
+                    <span></span>
+                    {{
+                      car.statusVenda === 'DISPONIVEL'
+                        ? 'Disponível'
+                        : car.statusVenda === 'RESERVADO'
+                          ? 'Reservado'
+                          : 'Vendido'
+                    }}
+                  </span>
+                </div>
+                <div class="vehicle-card-content">
+                  <p class="vehicle-overline">
+                    {{ car.marcaNome }} <span>·</span> {{ car.categoriaNome }}
+                  </p>
+                  <h3>{{ car.nomeCarro || car.nome }}</h3>
+                  <p class="vehicle-description">
+                    {{ colorLabel(car) }} <span>·</span> {{ statusName(car) }}
+                  </p>
+                  <div class="vehicle-price">
+                    <span>Preço</span>
+                    <strong>{{
+                      car.preco | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR'
+                    }}</strong>
+                  </div>
+                </div>
+              </a>
+              <div class="vehicle-card-footer">
+                <a class="vehicle-details-button" [routerLink]="['/carros/detalhes', car.id]">
+                  Ver detalhes
+                  <span class="material-symbol" aria-hidden="true">arrow_forward</span>
+                </a>
+                @if (auth.isAdmin()) {
+                  <div class="row-actions">
+                    <a
+                      [routerLink]="['/carros/editar', car.id]"
+                      aria-label="Editar carro"
+                      title="Editar"
+                    >
+                      <span class="material-symbol" aria-hidden="true">edit</span>
+                    </a>
+                    <a
+                      [routerLink]="['/carros/excluir', car.id]"
+                      aria-label="Excluir carro"
+                      title="Excluir"
+                    >
+                      <span class="material-symbol" aria-hidden="true">delete</span>
+                    </a>
+                  </div>
+                }
+              </div>
+            </article>
+          } @empty {
+            <div class="empty-state catalog-empty">
+              <span class="material-symbol" aria-hidden="true">directions_car</span>
+              <strong>Nenhum carro encontrado</strong>
+              <p>Tente ajustar ou remover alguns filtros.</p>
+            </div>
+          }
+        </div>
+
+        <div class="pagination">
+          <span>Página {{ currentPage() }} de {{ totalPages() }}</span>
+          <div>
+            <button
+              type="button"
+              (click)="previousPage()"
+              [disabled]="currentPage() === 1"
+              aria-label="Página anterior"
+            >
+              <span class="material-symbol" aria-hidden="true">chevron_left</span>
+            </button>
+            <button
+              type="button"
+              (click)="nextPage()"
+              [disabled]="currentPage() === totalPages()"
+              aria-label="Próxima página"
+            >
+              <span class="material-symbol" aria-hidden="true">chevron_right</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
 </main>

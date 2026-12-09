@@ -45,9 +45,9 @@ export class Register {
         this.errorMessage.set(error.status === 409
           ? 'Já existe uma conta com este e-mail.'
           : error.status === 400
-            ? 'Os dados foram rejeitados pelo serviço de autenticação. Confira o nome e o e-mail.'
+            ? 'Confira o nome e o e-mail informados e tente novamente.'
           : error.status === 503
-            ? 'O serviço de autenticação está indisponível. Tente novamente mais tarde.'
+            ? 'Não foi possível concluir o cadastro no momento. Tente novamente mais tarde.'
             : 'Não foi possível concluir o cadastro. Confira os dados e tente novamente.');
       },
     });

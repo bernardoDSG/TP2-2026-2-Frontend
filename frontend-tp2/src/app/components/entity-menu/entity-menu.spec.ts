@@ -4,9 +4,24 @@ import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
 import { EntityMenu } from './entity-menu';
 import { authInterceptor } from '../../services/auth.interceptor';
-import { API_BASE_URL } from '../../services/auth.service';
+import { API_BASE_URL, AuthenticatedUser } from '../../services/auth.service';
 
 describe('EntityMenu', () => {
+  function createMenu(user: AuthenticatedUser) {
+    TestBed.configureTestingModule({
+      imports: [EntityMenu],
+      providers: [
+        provideRouter([]),
+        provideHttpClient(withInterceptors([authInterceptor])),
+        provideHttpClientTesting(),
+      ],
+    });
+
+    const fixture = TestBed.createComponent(EntityMenu);
+    TestBed.inject(HttpTestingController).expectOne(`${API_BASE_URL}/auth/me`).flush(user);
+    return fixture;
+  }
+
   it('does not render appearance controls', async () => {
     TestBed.configureTestingModule({
       imports: [EntityMenu],
@@ -27,5 +42,35 @@ describe('EntityMenu', () => {
     const host = fixture.nativeElement as HTMLElement;
     expect(host.querySelector('.theme-control')).toBeNull();
     expect(host.querySelector('.theme-button')).toBeNull();
+  });
+
+  it('hides customer orders from administrators who also have the customer role', async () => {
+    const fixture = createMenu({
+      subject: 'admin',
+      username: 'admin@example.com',
+      nome: 'Administrador',
+      email: 'admin@example.com',
+      roles: ['ADMIN', 'CLIENTE'],
+    });
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const links = [...(fixture.nativeElement as HTMLElement).querySelectorAll('.nav-item')];
+    expect(links.some((link) => link.textContent?.trim() === 'Meus pedidos')).toBe(false);
+  });
+
+  it('keeps customer orders visible to customers', async () => {
+    const fixture = createMenu({
+      subject: 'customer',
+      username: 'cliente@example.com',
+      nome: 'Cliente',
+      email: 'cliente@example.com',
+      roles: ['CLIENTE'],
+    });
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const links = [...(fixture.nativeElement as HTMLElement).querySelectorAll('.nav-item')];
+    expect(links.some((link) => link.textContent?.trim() === 'Meus pedidos')).toBe(true);
   });
 });

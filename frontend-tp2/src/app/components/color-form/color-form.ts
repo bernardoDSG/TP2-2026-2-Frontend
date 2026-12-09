@@ -32,7 +32,7 @@ export class ColorForm {
         next: (color) => {
           const tonalidadeId = this.toneId(color.tonalidade);
           if (tonalidadeId === null) {
-            this.errorMessage.set('A tonalidade retornada pela API não é reconhecida.');
+            this.errorMessage.set('Não foi possível carregar esta cor. Tente novamente.');
             return;
           }
           this.form.setValue({ nome: color.nome, tonalidadeId });

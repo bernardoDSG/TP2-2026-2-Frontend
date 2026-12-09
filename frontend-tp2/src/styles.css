@@ -835,6 +835,27 @@ tbody tr:last-child td {
   background: var(--danger-surface);
 }
 
+::view-transition-old(root) {
+  animation: 140ms ease-out both route-fade-out;
+}
+
+::view-transition-new(root) {
+  animation: 220ms ease-out both route-fade-in;
+}
+
+@keyframes route-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes route-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+}
+
 @media (max-width: 900px) {
   .content-inner {
     padding: 28px 24px;
@@ -940,5 +961,12 @@ tbody tr:last-child td {
 
   .form-actions > * {
     width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
   }
 }

@@ -3,7 +3,7 @@
     <a class="brand" routerLink="/carros" aria-label="Velocity - catálogo de veículos">VELOCITY</a>
     <p class="eyebrow">Nova conta de cliente</p>
     <h1>Crie sua conta</h1>
-    <p class="description">Seus dados de acesso são armazenados e protegidos pelo Keycloak.</p>
+    <p class="description">Crie sua conta para comprar e acompanhar seus pedidos.</p>
     <form [formGroup]="form" (ngSubmit)="register()" novalidate>
       <label class="form-field"><span>Nome completo</span><input formControlName="nome" autocomplete="name" maxlength="120" />
         @if (form.controls.nome.touched && form.controls.nome.invalid) { <small class="field-error">Informe seu nome (até 120 caracteres).</small> }

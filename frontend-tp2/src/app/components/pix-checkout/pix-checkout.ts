@@ -103,16 +103,14 @@ export class PixCheckout {
       error: (error: { status?: number }) => {
         this.isLoading.set(false);
         this.errorMessage.set(error.status === 503
-          ? 'O Pix não está configurado no backend. Configure os dados do recebedor localmente.'
+          ? 'O pagamento não está disponível no momento. Tente novamente mais tarde.'
           : error.status === 409
             ? 'Este veículo não está mais disponível para compra.'
             : error.status === 400
-              ? 'O backend não recebeu um e-mail válido da sessão. Saia, entre novamente e confira o e-mail cadastrado na conta.'
+              ? 'Não foi possível iniciar a compra. Saia da conta, entre novamente e tente outra vez.'
               : error.status === 401
                 ? 'Sua sessão expirou. Entre novamente para continuar.'
-                : error.status && error.status > 0
-                  ? `O backend respondeu com HTTP ${error.status}. Consulte a resposta da requisição para mais detalhes.`
-                  : 'Não foi possível conectar ao backend. Verifique se a API está em execução.');
+                : 'Não foi possível iniciar a compra. Verifique sua conexão e tente novamente.');
       },
     });
   }

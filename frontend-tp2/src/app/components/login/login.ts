@@ -33,7 +33,7 @@ export class Login {
       },
       error: () => {
         this.isCheckingSession.set(false);
-        this.errorMessage.set('Não foi possível verificar a sessão. Confira a conexão com a API e tente novamente.');
+        this.errorMessage.set('Não foi possível verificar sua sessão. Tente novamente.');
       },
     });
   }
@@ -54,7 +54,7 @@ export class Login {
         this.errorMessage.set(error.status === 401
           ? 'E-mail ou senha inválidos.'
           : error.status === 503
-            ? 'O serviço de autenticação está indisponível. Tente novamente mais tarde.'
+            ? 'Não foi possível concluir o acesso no momento. Tente novamente mais tarde.'
             : 'Não foi possível entrar. Confira os dados e tente novamente.');
       },
     });
