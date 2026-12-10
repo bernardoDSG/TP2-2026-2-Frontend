@@ -1,5 +1,6 @@
 export interface Carro {
   id: number;
+  codigoVeiculo: string;
   nome: string;
   statusUso: 'SEMINOVO' | 'USADO';
   nomeCarro: string;
