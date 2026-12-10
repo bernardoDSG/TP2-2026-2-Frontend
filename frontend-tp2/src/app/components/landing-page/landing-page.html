@@ -1,0 +1,133 @@
+<main class="landing-page">
+  <header class="landing-header">
+    <a class="landing-brand" routerLink="/" aria-label="Velocity, página inicial">
+      <img src="/velocity-icon.svg" alt="" width="34" height="34" />
+      <span>VELOCITY</span>
+    </a>
+    <nav aria-label="Navegação principal">
+      <a class="header-catalog" routerLink="/carros">Catálogo</a>
+      <a class="header-login" routerLink="/login">Entrar <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <section class="landing-hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="landing-eyebrow">VELOCITY · AUTOMOTIVE</p>
+      <h1 id="hero-title">A estrada começa com <em>uma escolha.</em></h1>
+      <p class="hero-description">
+        Descubra carros que acompanham o seu próximo capítulo.
+      </p>
+      <div class="hero-actions">
+        <a class="button button-light" routerLink="/carros">
+          Explorar catálogo <span aria-hidden="true">↗</span>
+        </a>
+        <a class="hero-scroll" href="#colecao">
+          <span class="scroll-icon" aria-hidden="true">↓</span>
+          Role para descobrir
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-orbit"></div>
+      @if (featuredCars().length && imageAvailable(featuredCars()[0])) {
+        <img
+          class="hero-car"
+          [src]="imageUrl(featuredCars()[0].imagemUrl)"
+          alt=""
+          fetchpriority="high"
+          (error)="markImageUnavailable(featuredCars()[0].id)"
+        />
+      } @else {
+        <div class="hero-car-placeholder">V</div>
+      }
+      <span class="hero-index">01 <i></i> {{ featuredCars().length ? '0' + featuredCars().length : '03' }}</span>
+    </div>
+    <div class="hero-bottom">
+      <span>Uma coleção feita para seguir em frente</span>
+    </div>
+  </section>
+
+  <section class="collection-section" id="colecao" aria-labelledby="collection-title">
+    <div class="section-intro">
+      <p class="landing-eyebrow">PRESENTE EM CADA DETALHE</p>
+      <h2 id="collection-title">Mais do que chegar.<br /><em>É sobre o caminho.</em></h2>
+      <p>Encontre o equilíbrio entre design, conforto e vontade de ir mais longe.</p>
+    </div>
+
+    @if (isLoading()) {
+      <p class="collection-status" role="status">Preparando a coleção...</p>
+    } @else if (hasLoadError()) {
+      <p class="collection-status" role="status">
+        Não foi possível carregar as fotos agora. Você ainda pode explorar o catálogo.
+        <a routerLink="/carros">Abrir catálogo <span aria-hidden="true">↗</span></a>
+      </p>
+    } @else if (featuredCars().length) {
+      <div class="story-layout">
+        <div class="story-visual" aria-hidden="true">
+          @for (car of featuredCars(); track car.id; let index = $index) {
+            <div class="story-car" [class.active]="activeIndex() === index">
+              @if (imageAvailable(car)) {
+                <img
+                  [src]="imageUrl(car.imagemUrl)"
+                  [alt]="''"
+                  [attr.loading]="index === 0 ? 'eager' : 'lazy'"
+                  decoding="async"
+                  (error)="markImageUnavailable(car.id)"
+                />
+              } @else {
+                <span class="story-placeholder">VELOCITY</span>
+              }
+            </div>
+          }
+          <span class="visual-caption">DESIGN EM MOVIMENTO</span>
+        </div>
+
+        <div class="story-steps">
+          @for (car of featuredCars(); track car.id; let index = $index) {
+            <article
+              #storyStep
+              class="story-step"
+              [attr.data-story-index]="index"
+              [attr.aria-current]="activeIndex() === index ? 'step' : null"
+            >
+              <p class="step-number">0{{ index + 1 }} <span>— 0{{ featuredCars().length }}</span></p>
+              <p class="landing-eyebrow">{{ car.marcaNome }} · {{ car.categoriaNome }}</p>
+              <h3>{{ car.nomeCarro || car.nome }}</h3>
+              <p class="step-description">
+                Uma presença marcante, pensada para transformar cada trajeto em parte da experiência.
+              </p>
+              <div class="step-meta">
+                <span>{{ car.statusUso === 'SEMINOVO' ? 'Seminovo' : 'Usado' }}</span>
+                <span>{{ car.preco | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</span>
+              </div>
+              <a class="text-link" [routerLink]="['/carros/detalhes', car.id]">
+                Conhecer este carro <span aria-hidden="true">↗</span>
+              </a>
+            </article>
+          }
+        </div>
+      </div>
+    } @else {
+      <p class="collection-status">
+        Ainda não há fotos de veículos para destacar.
+        <a routerLink="/carros">Conheça o catálogo <span aria-hidden="true">↗</span></a>
+      </p>
+    }
+  </section>
+
+  <section class="final-cta" aria-labelledby="final-title">
+    <div class="cta-mark" aria-hidden="true">V</div>
+    <p class="landing-eyebrow">SEU PRÓXIMO CAPÍTULO</p>
+    <h2 id="final-title">O próximo destino<br /><em>começa aqui.</em></h2>
+    <a class="button button-dark" routerLink="/carros">
+      Ver todos os veículos <span aria-hidden="true">↗</span>
+    </a>
+  </section>
+
+  <footer class="landing-footer">
+    <a class="footer-brand" routerLink="/">VELOCITY</a>
+    <span>Mobilidade para seguir em frente.</span>
+    <a routerLink="/carros">Ir para o catálogo <span aria-hidden="true">↗</span></a>
+  </footer>
+</main>

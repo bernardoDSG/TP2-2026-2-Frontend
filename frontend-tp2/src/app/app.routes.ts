@@ -31,6 +31,7 @@ import { PixCheckout } from './components/pix-checkout/pix-checkout';
 import { PurchaseReview } from './components/purchase-review/purchase-review';
 import { MyPurchases } from './components/my-purchases/my-purchases';
 import { authGuard, roleGuard } from './guards/auth.guard';
+import { LandingPage } from './components/landing-page/landing-page';
 
 const adminOnly = { canActivate: [authGuard, roleGuard], data: { roles: ['ADMIN'] } };
 const customerOnly = { canActivate: [authGuard, roleGuard], data: { roles: ['CLIENTE'] } };
@@ -39,7 +40,7 @@ export const routes: Routes = [
 	{ path: 'login', component: Login },
 	{ path: 'cadastro', component: Register },
 	{ path: 'forbidden', component: Forbidden },
-	{ path: '', redirectTo: 'carros', pathMatch: 'full' },
+	{ path: '', component: LandingPage },
 	{ path: 'carros', component: CarList, resolve: { cars: carsResolver, statuses: statusUsosResolver } },
 	{ path: 'carros/cadastro', component: CarForm, ...adminOnly, resolve: { colors: colorsResolver, marcas: marcasResolver, categorias: categoriasResolver, statuses: statusUsosResolver } },
 	{ path: 'carros/detalhes/:id', component: CarDetails },
