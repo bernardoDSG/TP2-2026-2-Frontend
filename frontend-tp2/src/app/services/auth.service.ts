@@ -1,8 +1,9 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { Observable, catchError, finalize, of, shareReplay, switchMap, tap, throwError } from 'rxjs';
+import { API_BASE_URL } from './api-url';
 
-export const API_BASE_URL = 'http://localhost:8080';
+export { API_BASE_URL } from './api-url';
 
 export interface AuthenticatedUser {
   subject: string;

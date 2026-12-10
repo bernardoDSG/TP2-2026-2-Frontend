@@ -9,6 +9,7 @@ import { Color } from '../../models/color.model';
 import { Marca } from '../../models/marca.model';
 import { StatusUso } from '../../models/status-uso.model';
 import { CarService } from '../../services/car.service';
+import { API_BASE_URL } from '../../services/api-url';
 import { EntityMenu } from '../entity-menu/entity-menu';
 
 @Component({
@@ -98,6 +99,10 @@ export class CarForm implements OnDestroy {
 
   protected markImageUnavailable(): void {
     this.imageUnavailable.set(true);
+  }
+
+  protected imageUrl(path: string | null): string | null {
+    return path === null ? null : `${API_BASE_URL}${path}`;
   }
 
   protected toggleRemoveImage(): void {

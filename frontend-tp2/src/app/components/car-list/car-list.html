@@ -103,7 +103,7 @@
                 <div class="vehicle-card-media">
                   @if (hasImage(car)) {
                     <img
-                      [src]="'http://localhost:8080' + car.imagemUrl"
+                      [src]="imageUrl(car.imagemUrl)"
                       [alt]="'Foto de ' + car.nome"
                       loading="lazy"
                       (error)="markImageUnavailable(car.id)"

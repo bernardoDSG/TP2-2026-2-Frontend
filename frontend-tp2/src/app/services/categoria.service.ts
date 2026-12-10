@@ -2,11 +2,12 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Categoria, CategoriaPayload } from '../models/categoria.model';
+import { API_BASE_URL } from './api-url';
 
 @Injectable({ providedIn: 'root' })
 export class CategoriaService {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'http://localhost:8080/categorias';
+  private readonly apiUrl = `${API_BASE_URL}/categorias`;
 
   getAll(page = 0, pageSize = 100): Observable<Categoria[]> {
     return this.http.get<Categoria[]>(this.apiUrl, { params: { page, pageSize } });

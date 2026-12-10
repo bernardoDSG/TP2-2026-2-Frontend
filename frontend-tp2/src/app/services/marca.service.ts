@@ -2,11 +2,12 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Marca, MarcaPayload } from '../models/marca.model';
+import { API_BASE_URL } from './api-url';
 
 @Injectable({ providedIn: 'root' })
 export class MarcaService {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'http://localhost:8080/marcas';
+  private readonly apiUrl = `${API_BASE_URL}/marcas`;
 
   getAll(page = 0, pageSize = 100): Observable<Marca[]> {
     return this.http.get<Marca[]>(this.apiUrl, { params: { page, pageSize } });

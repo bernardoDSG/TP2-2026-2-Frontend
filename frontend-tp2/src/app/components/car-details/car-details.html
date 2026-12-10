@@ -13,7 +13,7 @@
         <section class="detail-panel">
           <div class="detail-photo">
             @if (vehicle.imagemUrl && !imageUnavailable()) {
-              <img [src]="'http://localhost:8080' + vehicle.imagemUrl" [alt]="'Foto de ' + vehicle.nome" (error)="markImageUnavailable()" />
+              <img [src]="imageUrl(vehicle.imagemUrl)" [alt]="'Foto de ' + vehicle.nome" (error)="markImageUnavailable()" />
             } @else {
               <span class="material-symbol" aria-label="Foto indisponível">directions_car</span>
             }

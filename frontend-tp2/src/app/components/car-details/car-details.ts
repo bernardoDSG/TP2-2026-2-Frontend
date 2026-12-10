@@ -3,6 +3,7 @@ import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Carro } from '../../models/car.model';
 import { CarService } from '../../services/car.service';
+import { API_BASE_URL } from '../../services/api-url';
 import { EntityMenu } from '../entity-menu/entity-menu';
 import { AuthService } from '../../services/auth.service';
 
@@ -45,5 +46,9 @@ export class CarDetails {
 
   protected imageDownloadUrl(id: number): string {
     return this.service.imageDownloadUrl(id);
+  }
+
+  protected imageUrl(path: string | null): string | null {
+    return path === null ? null : `${API_BASE_URL}${path}`;
   }
 }

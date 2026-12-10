@@ -3,11 +3,12 @@ import { inject, Injectable } from '@angular/core';
 import { HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Color, ColorPayload } from '../models/color.model';
+import { API_BASE_URL } from './api-url';
 
 @Injectable({ providedIn: 'root' })
 export class ColorService {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'http://localhost:8080/cores';
+  private readonly apiUrl = `${API_BASE_URL}/cores`;
 
   getAll(page = 0, pageSize = 100): Observable<Color[]> {
     return this.http.get<Color[]>(this.apiUrl, { params: { page, pageSize } });

@@ -2,11 +2,12 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Carro, CarroPayload } from '../models/car.model';
+import { API_BASE_URL } from './api-url';
 
 @Injectable({ providedIn: 'root' })
 export class CarService {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'http://localhost:8080/carros';
+  private readonly apiUrl = `${API_BASE_URL}/carros`;
 
   getAll(page = 0, pageSize = 100): Observable<Carro[]> {
     return this.http.get<Carro[]>(this.apiUrl, { params: { page, pageSize } });

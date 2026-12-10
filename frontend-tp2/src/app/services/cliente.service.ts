@@ -2,11 +2,12 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Cliente, ClientePayload } from '../models/cliente.model';
+import { API_BASE_URL } from './api-url';
 
 @Injectable({ providedIn: 'root' })
 export class ClienteService {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'http://localhost:8080/clientes';
+  private readonly apiUrl = `${API_BASE_URL}/clientes`;
 
   getAll(page = 0, pageSize = 100): Observable<Cliente[]> {
     return this.http.get<Cliente[]>(this.apiUrl, { params: { page, pageSize } });

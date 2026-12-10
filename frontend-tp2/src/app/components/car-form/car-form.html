@@ -21,7 +21,7 @@
               @if (imagePreviewUrl()) {
                 <img [src]="imagePreviewUrl()" alt="Prévia da foto selecionada" />
               } @else if (currentImageUrl() && !removeCurrentImage() && !imageUnavailable()) {
-                <img [src]="'http://localhost:8080' + currentImageUrl()" alt="Foto atual do carro" (error)="markImageUnavailable()" />
+                <img [src]="imageUrl(currentImageUrl())" alt="Foto atual do carro" (error)="markImageUnavailable()" />
               } @else {
                 <span class="material-symbol">directions_car</span>
               }

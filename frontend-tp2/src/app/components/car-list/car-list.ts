@@ -7,6 +7,7 @@ import { EntityMenu } from '../entity-menu/entity-menu';
 import { Carro } from '../../models/car.model';
 import { StatusUso } from '../../models/status-uso.model';
 import { CarService } from '../../services/car.service';
+import { API_BASE_URL } from '../../services/api-url';
 import { AuthService } from '../../services/auth.service';
 
 @Component({
@@ -94,6 +95,9 @@ export class CarList {
   }
   protected colorLabel(car: Carro): string { return `${car.corNome} - ${car.tonalidade}`; }
   protected hasImage(car: Carro): boolean { return car.imagemUrl !== null && !this.unavailableImages().has(car.id); }
+  protected imageUrl(path: string | null): string | null {
+    return path === null ? null : `${API_BASE_URL}${path}`;
+  }
   protected markImageUnavailable(carId: number): void {
     this.unavailableImages.update((ids) => new Set(ids).add(carId));
   }

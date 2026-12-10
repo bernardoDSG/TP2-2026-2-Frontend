@@ -2,12 +2,13 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Setor, SetorPayload, Vaga, VagaPayload } from '../models/yard.model';
+import { API_BASE_URL } from './api-url';
 
 @Injectable({ providedIn: 'root' })
 export class YardService {
   private readonly http = inject(HttpClient);
-  private readonly sectorsUrl = 'http://localhost:8080/setores';
-  private readonly slotsUrl = 'http://localhost:8080/vagas';
+  private readonly sectorsUrl = `${API_BASE_URL}/setores`;
+  private readonly slotsUrl = `${API_BASE_URL}/vagas`;
 
   getSectors(): Observable<Setor[]> {
     return this.http.get<Setor[]>(this.sectorsUrl);
