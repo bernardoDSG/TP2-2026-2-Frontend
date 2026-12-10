@@ -1,6 +1,7 @@
 <aside class="sidebar">
-  <div class="sidebar-brand"><span class="brand-symbol">V</span><div><strong>VELOCITY</strong><small>ELITE AUTOMOTIVE</small></div></div>
+  <a class="sidebar-brand" routerLink="/" aria-label="Velocity, página inicial"><span class="brand-symbol">V</span><div><strong>VELOCITY</strong><small>ELITE AUTOMOTIVE</small></div></a>
   <nav aria-label="Navegação principal">
+    <a class="nav-item" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Início</a>
     <a class="nav-item" routerLink="/carros" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Carros</a>
     @if (auth.isCliente() && !auth.isAdmin()) {
       <a class="nav-item" routerLink="/meus-pedidos" routerLinkActive="active">Reservas</a>

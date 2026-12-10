@@ -6,15 +6,56 @@
       <section class="page-heading">
         <div><h1>{{ isEditing ? 'Editar carro' : 'Cadastrar carro' }}</h1></div>
       </section>
-      <aside class="editor">
+      <aside class="editor editor-wide">
         <div class="editor-heading"><div><h2>Dados do carro</h2></div></div>
         <form class="car-form" [formGroup]="form" (ngSubmit)="save()">
-          <label class="form-field"><span>Nome do carro</span><input formControlName="nome" /></label>
-          <label class="form-field select-field"><span>Status de uso</span><select formControlName="statusUsoId"><option [ngValue]="0" disabled>Selecione um status</option>@for (statusUso of statuses; track statusUso.id) {<option [ngValue]="statusUso.id">{{ statusUso.nome }}</option>}</select></label>
-          <label class="form-field select-field"><span>Cor do carro</span><select formControlName="corId"><option [ngValue]="0" disabled>Selecione uma cor</option>@for (color of colors; track color.id) {<option [ngValue]="color.id">{{ colorLabel(color) }}</option>}</select></label>
-          <label class="form-field select-field"><span>Marca do carro</span><select formControlName="marcaId"><option [ngValue]="0" disabled>Selecione uma marca</option>@for (marca of marcas; track marca.id) {<option [ngValue]="marca.id">{{ marca.nome }}</option>}</select></label>
-          <label class="form-field select-field"><span>Categoria do carro</span><select formControlName="categoriaId"><option [ngValue]="0" disabled>Selecione uma categoria</option>@for (categoria of categorias; track categoria.id) {<option [ngValue]="categoria.id">{{ categoria.nome }}</option>}</select></label>
-          <label class="form-field"><span>Preço (R$)</span><input type="number" formControlName="preco" min="0.01" step="0.01" /></label>
+          <fieldset class="form-section">
+            <legend>Identificação e preço</legend>
+            <div class="form-grid-2">
+              <label class="form-field"><span>Modelo / Nome do carro</span><input formControlName="nome" placeholder="Ex.: Corolla" /></label>
+              <label class="form-field"><span>Versão (subtítulo)</span><input formControlName="versao" maxlength="160" placeholder="Ex.: XEi 2.0 Flex 16V Aut." /></label>
+              <label class="form-field select-field"><span>Marca</span><select formControlName="marcaId"><option [ngValue]="0" disabled>Selecione uma marca</option>@for (marca of marcas; track marca.id) {<option [ngValue]="marca.id">{{ marca.nome }}</option>}</select></label>
+              <label class="form-field select-field"><span>Categoria</span><select formControlName="categoriaId"><option [ngValue]="0" disabled>Selecione uma categoria</option>@for (categoria of categorias; track categoria.id) {<option [ngValue]="categoria.id">{{ categoria.nome }}</option>}</select></label>
+              <label class="form-field select-field"><span>Cor</span><select formControlName="corId"><option [ngValue]="0" disabled>Selecione uma cor</option>@for (color of colors; track color.id) {<option [ngValue]="color.id">{{ colorLabel(color) }}</option>}</select></label>
+              <label class="form-field select-field"><span>Status de uso</span><select formControlName="statusUsoId"><option [ngValue]="0" disabled>Selecione um status</option>@for (statusUso of statuses; track statusUso.id) {<option [ngValue]="statusUso.id">{{ statusUso.nome }}</option>}</select></label>
+              <label class="form-field"><span>Preço atual (R$)</span><input type="number" formControlName="preco" min="0.01" step="0.01" /></label>
+              <label class="form-field"><span>Preço anterior "de" (opcional)</span><input type="number" formControlName="precoAnterior" min="0.01" step="0.01" placeholder="Opcional (exibe preço riscado)" /></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>Ficha técnica</legend>
+            <div class="form-grid-3">
+              <label class="form-field select-field"><span>Câmbio</span><select formControlName="cambio"><option value="">Não informado</option>@for (opt of cambioOptions; track opt.value) {<option [value]="opt.value">{{ opt.label }}</option>}</select></label>
+              <label class="form-field select-field"><span>Combustível</span><select formControlName="combustivel"><option value="">Não informado</option>@for (opt of combustivelOptions; track opt.value) {<option [value]="opt.value">{{ opt.label }}</option>}</select></label>
+              <label class="form-field"><span>Portas</span><input type="number" formControlName="portas" min="2" max="6" placeholder="4" /></label>
+              <label class="form-field"><span>Ano fabricação</span><input type="number" formControlName="anoFabricacao" min="1950" max="2100" placeholder="2024" /></label>
+              <label class="form-field"><span>Ano modelo</span><input type="number" formControlName="anoModelo" min="1950" max="2100" placeholder="2025" /></label>
+              <label class="form-field"><span>Quilometragem (km)</span><input type="number" formControlName="quilometragem" min="0" step="1" placeholder="18500" /></label>
+              <label class="form-field"><span>Consumo médio (km/L)</span><input type="number" formControlName="consumoMedioKmL" min="1" step="0.1" placeholder="12.5" /></label>
+            </div>
+          </fieldset>
+
+          @if (opcionais().length > 0) {
+            <fieldset class="form-section">
+              <legend>Opcionais</legend>
+              <div class="opcionais-selector">
+                @for (opcional of opcionais(); track opcional.id) {
+                  <label class="opcional-checkbox" [class.checked]="isOpcionalSelected(opcional.id)">
+                    <input type="checkbox" [checked]="isOpcionalSelected(opcional.id)" (change)="toggleOpcional(opcional.id)" />
+                    <span>{{ opcional.nome }}</span>
+                  </label>
+                }
+              </div>
+            </fieldset>
+          }
+
+          <fieldset class="form-section">
+            <legend>Garantia e informações adicionais</legend>
+            <label class="form-field"><span>Garantia</span><input formControlName="garantia" maxlength="160" placeholder="Ex.: Garantia da Loja (3 meses)" /></label>
+            <label class="form-field"><span>+ Informações (descrição completa)</span><textarea formControlName="descricao" rows="4" maxlength="4000" placeholder="Descreva estado de conservação, revisões, diferenciais e atendimento..."></textarea></label>
+          </fieldset>
+
           <section class="car-image-upload">
             <span class="image-upload-label">Foto do carro</span>
             <div class="car-image-preview">
@@ -31,7 +72,8 @@
             @if (currentImageUrl() && !removeCurrentImage()) {<button class="text-button" type="button" (click)="toggleRemoveImage()">Remover foto atual</button>}
             @if (removeCurrentImage()) {<button class="text-button" type="button" (click)="toggleRemoveImage()">Manter foto atual</button>}
           </section>
-          @if (form.controls.nome.invalid && form.controls.nome.touched) {<small class="field-error">Digite pelo menos 2 caracteres.</small>}
+
+          @if (form.controls.nome.invalid && form.controls.nome.touched) {<small class="field-error">Digite pelo menos 2 caracteres para o nome do carro.</small>}
           @if (errorMessage()) {<small class="field-error">{{ errorMessage() }}</small>}
           <div class="form-actions"><a class="text-button" routerLink="/carros">Cancelar</a><button class="save-button" type="submit" [disabled]="isSaving()">{{ isSaving() ? 'Salvando...' : isEditing ? 'Salvar alterações' : 'Cadastrar carro' }} <span>→</span></button></div>
         </form>

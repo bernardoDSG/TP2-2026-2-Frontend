@@ -30,6 +30,18 @@ The local authentication flow uses OIDC Direct Access Grant to support the
 project-owned login form. This flow is less recommended for production than
 Authorization Code with PKCE; production deployments must use HTTPS.
 
+## Página de detalhes do veículo, IPVA e Financiamento
+
+A tela de detalhes (`/carros/detalhes/:id`) e os formulários administrativos foram evoluídos mantendo a paleta oficial do **Velocity** (azul, branco e azul claro):
+
+- **Cabeçalho e oferta**: exibe código do veículo, status de uso, disponibilidade, marca/modelo, versão, preço promocional (`de / por` com badge de desconto) e ações (`Pagar com Pix`, `Baixar imagem` e ações administrativas).
+- **Ficha técnica**: grid responsivo com ícones exibindo câmbio, ano fabricação/modelo, quilometragem, cor, portas, categoria, combustível e consumo médio (`km/L`).
+- **Opcionais**: lista em 3 colunas carregada de `/api/opcionais` e vinculada ao carro.
+- **Simulador de Financiamento**: alterna entre **Tabela Price** (parcela fixa) e **SAC** (parcelas decrescentes), com atalhos de entrada (`20%`, `30%`, `50%`), prazos (`12x` a `60x`) e taxa mensal editável, consultando `/api/carros/{id}/simulacao-financiamento`.
+- **IPVA e Custo Mensal**: seletor de estado (`/api/ipva/estados`) e uso médio mensal (`km/mês`), exibindo IPVA anual (ou badge de isenção), opções à vista (`-10%`), `3x`/`10x`, licenciamento, seguro estimado, combustível e custo mensal total (`/api/carros/{id}/custos`).
+- **Garantia, + Informações e Veículos similares**: exibe garantia, descrição completa e até 4 sugestões clicáveis (`/api/carros/{id}/similares`) com recarregamento reativo da rota.
+- **Navegação e administração**: o menu lateral (`EntityMenu`) oferece o link **Início** (e o logo **VELOCITY**) para retornar à página inicial de introdução (`/`). Os formulários de **Carros** (`/carros/cadastro`, `/carros/editar/:id`) e **Estados** (`/enderecos/estados/...`) permitem gerenciar ficha técnica, opcionais e parâmetros de IPVA.
+
 ## Development server
 
 To start a local development server, run:

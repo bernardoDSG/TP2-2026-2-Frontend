@@ -4,43 +4,407 @@
     <header class="topbar"><div><strong>Detalhes do carro</strong></div></header>
     <div class="content-inner">
       <section class="page-heading">
-        <div><p class="eyebrow">Inventário / Carros</p><h1>Detalhes do carro</h1></div>
-        <a class="primary-button" routerLink="/carros">Voltar para carros</a>
+        <div>
+          <p class="eyebrow">Inventário / Carros</p>
+          <h1>Detalhes do carro</h1>
+        </div>
+        <a class="secondary-button" routerLink="/carros">← Voltar para carros</a>
       </section>
+
       @if (isLoading()) {
         <section class="detail-panel" aria-live="polite">Carregando dados do carro...</section>
       } @else if (car(); as vehicle) {
-        <section class="detail-panel">
-          <div class="detail-photo">
-            @if (vehicle.imagemUrl && !imageUnavailable()) {
-              <img [src]="imageUrl(vehicle.imagemUrl)" [alt]="'Foto de ' + vehicle.nome" (error)="markImageUnavailable()" />
-            } @else {
-              <span class="material-symbol" aria-label="Foto indisponível">directions_car</span>
-            }
-          </div>
-          <div class="detail-information">
-            <p class="eyebrow">Código {{ vehicle.codigoVeiculo }}</p>
-            <h2>{{ vehicle.nome }}</h2>
-            <dl class="detail-fields">
-              <div><dt>Marca</dt><dd>{{ vehicle.marcaNome }}</dd></div>
-              <div><dt>Modelo</dt><dd>{{ vehicle.nomeCarro }}</dd></div>
-              <div><dt>Categoria</dt><dd>{{ vehicle.categoriaNome }}</dd></div>
-              <div><dt>Cor</dt><dd>{{ vehicle.corNome }} - {{ vehicle.tonalidade }}</dd></div>
-              <div><dt>Status de uso</dt><dd><span class="status-pill" [class.used]="vehicle.statusUso === 'USADO'"><span></span>{{ statusName(vehicle.statusUso) }}</span></dd></div>
-              <div><dt>Preço</dt><dd>{{ vehicle.preco | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</dd></div>
-              <div><dt>Disponibilidade</dt><dd>{{ vehicle.statusVenda === 'DISPONIVEL' ? 'Disponível' : vehicle.statusVenda === 'RESERVADO' ? 'Reservado para pagamento' : 'Vendido' }}</dd></div>
-            </dl>
-            <div class="detail-actions">
-              @if (vehicle.imagemUrl) {<a class="secondary-button" [href]="imageDownloadUrl(vehicle.id)">Baixar imagem</a>}
-              @if (auth.isAdmin()) {
-                <a class="primary-button" [routerLink]="['/carros/editar', vehicle.id]">Editar carro</a>
-                <a class="secondary-button" [routerLink]="['/carros/excluir', vehicle.id]">Excluir carro</a>
-              } @else if (vehicle.statusVenda === 'DISPONIVEL') {
-                <a class="primary-button" [routerLink]="['/checkout', vehicle.id]">Pagar com Pix</a>
+        <div class="detail-stack">
+          <!-- Bloco Principal: Foto + Cabeçalho + Preço de/por + Ações -->
+          <section class="detail-panel hero-card">
+            <div class="detail-photo">
+              @if (vehicle.imagemUrl && !imageUnavailable()) {
+                <img [src]="imageUrl(vehicle.imagemUrl)" [alt]="'Foto de ' + vehicle.nome" (error)="markImageUnavailable()" />
+              } @else {
+                <span class="material-symbol" aria-label="Foto indisponível">directions_car</span>
               }
             </div>
-          </div>
-        </section>
+
+            <div class="detail-information">
+              <div class="vehicle-badges">
+                <span class="code-chip">{{ vehicle.codigoVeiculo }}</span>
+                <span class="status-pill" [class.used]="vehicle.statusUso === 'USADO'">
+                  <span></span>{{ statusName(vehicle.statusUso) }}
+                </span>
+                <span
+                  class="availability-chip"
+                  [class.reserved]="vehicle.statusVenda === 'RESERVADO'"
+                  [class.sold]="vehicle.statusVenda === 'VENDIDO'"
+                >
+                  {{ vehicle.statusVenda === 'DISPONIVEL' ? 'Disponível' : vehicle.statusVenda === 'RESERVADO' ? 'Reservado' : 'Vendido' }}
+                </span>
+              </div>
+
+              <div class="vehicle-header-row">
+                <div class="vehicle-title-block">
+                  <h2>
+                    <span class="brand-name">{{ vehicle.marcaNome }}</span>
+                    <strong class="model-name">{{ vehicle.nomeCarro }}</strong>
+                  </h2>
+                  @if (vehicle.versao) {
+                    <p class="vehicle-version">{{ vehicle.versao }}</p>
+                  }
+                </div>
+
+                <div class="price-block">
+                  @if (vehicle.precoAnterior && vehicle.precoAnterior > vehicle.preco) {
+                    <div class="price-old-row">
+                      <span class="price-old">de {{ vehicle.precoAnterior | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</span>
+                      @if (discountPercent(vehicle); as discount) {
+                        <span class="discount-badge">-{{ discount }}%</span>
+                      }
+                    </div>
+                  }
+                  <div class="price-current">
+                    @if (vehicle.precoAnterior && vehicle.precoAnterior > vehicle.preco) {
+                      <span class="price-prefix">por</span>
+                    }
+                    <strong>{{ vehicle.preco | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="quick-highlights">
+                <span><span class="material-symbol">calendar_month</span>{{ formatYear(vehicle) }}</span>
+                <span><span class="material-symbol">speed</span>{{ formatKm(vehicle.quilometragem) }}</span>
+                @if (vehicle.cambioLabel) {
+                  <span><span class="material-symbol">settings</span>{{ vehicle.cambioLabel }}</span>
+                }
+                @if (vehicle.combustivelLabel) {
+                  <span><span class="material-symbol">local_gas_station</span>{{ vehicle.combustivelLabel }}</span>
+                }
+              </div>
+
+              <div class="detail-actions">
+                @if (auth.isAdmin()) {
+                  <a class="primary-button" [routerLink]="['/carros/editar', vehicle.id]">Editar carro</a>
+                  <a class="danger-button" [routerLink]="['/carros/excluir', vehicle.id]">Excluir carro</a>
+                } @else if (vehicle.statusVenda === 'DISPONIVEL') {
+                  <a class="primary-button" [routerLink]="['/checkout', vehicle.id]">Pagar com Pix</a>
+                }
+                @if (vehicle.imagemUrl) {
+                  <a class="secondary-button" [href]="imageDownloadUrl(vehicle.id)">Baixar imagem</a>
+                }
+              </div>
+            </div>
+          </section>
+
+          <!-- Card: Ficha técnica (layout de grid com ícones) -->
+          <section class="detail-section-card">
+            <h3 class="section-card-title">Ficha técnica</h3>
+            <div class="specs-grid">
+              <div class="spec-tile">
+                <span class="spec-icon"><span class="material-symbol">settings</span></span>
+                <div class="spec-copy">
+                  <small>Câmbio</small>
+                  <strong>{{ vehicle.cambioLabel || 'Não informado' }}</strong>
+                </div>
+              </div>
+              <div class="spec-tile">
+                <span class="spec-icon"><span class="material-symbol">calendar_month</span></span>
+                <div class="spec-copy">
+                  <small>Ano</small>
+                  <strong>{{ formatYear(vehicle) }}</strong>
+                </div>
+              </div>
+              <div class="spec-tile">
+                <span class="spec-icon"><span class="material-symbol">speed</span></span>
+                <div class="spec-copy">
+                  <small>Quilometragem</small>
+                  <strong>{{ formatKm(vehicle.quilometragem) }}</strong>
+                </div>
+              </div>
+              <div class="spec-tile">
+                <span class="spec-icon"><span class="material-symbol">palette</span></span>
+                <div class="spec-copy">
+                  <small>Cor</small>
+                  <strong>{{ vehicle.corNome }}</strong>
+                </div>
+              </div>
+              <div class="spec-tile">
+                <span class="spec-icon"><span class="material-symbol">sensor_door</span></span>
+                <div class="spec-copy">
+                  <small>Portas</small>
+                  <strong>{{ vehicle.portas ? vehicle.portas + ' portas' : 'Não informado' }}</strong>
+                </div>
+              </div>
+              <div class="spec-tile">
+                <span class="spec-icon"><span class="material-symbol">directions_car</span></span>
+                <div class="spec-copy">
+                  <small>Categoria</small>
+                  <strong>{{ vehicle.categoriaNome }}</strong>
+                </div>
+              </div>
+              <div class="spec-tile">
+                <span class="spec-icon"><span class="material-symbol">local_gas_station</span></span>
+                <div class="spec-copy">
+                  <small>Combustível</small>
+                  <strong>{{ vehicle.combustivelLabel || 'Não informado' }}</strong>
+                </div>
+              </div>
+              @if (vehicle.consumoMedioKmL) {
+                <div class="spec-tile">
+                  <span class="spec-icon"><span class="material-symbol">eco</span></span>
+                  <div class="spec-copy">
+                    <small>Consumo médio</small>
+                    <strong>{{ vehicle.consumoMedioKmL | number:'1.1-1':'pt-BR' }} km/L</strong>
+                  </div>
+                </div>
+              }
+            </div>
+          </section>
+
+          <!-- Card: Opcionais (grid 3 colunas com ícone de check) -->
+          @if (vehicle.opcionais && vehicle.opcionais.length > 0) {
+            <section class="detail-section-card">
+              <h3 class="section-card-title">Opcionais</h3>
+              <ul class="opcionais-grid">
+                @for (opcional of vehicle.opcionais; track opcional.id) {
+                  <li class="opcional-item">
+                    <span class="material-symbol opcional-check" aria-hidden="true">check_box</span>
+                    <span>{{ opcional.nome }}</span>
+                  </li>
+                }
+              </ul>
+            </section>
+          }
+
+          <!-- Grid Financeiro: Simulador de Financiamento + IPVA e Custo Mensal -->
+          <section class="financial-grid">
+            <!-- Simulador de Financiamento (Price e SAC) -->
+            <article class="detail-section-card financial-card">
+              <div class="financial-header">
+                <div>
+                  <p class="eyebrow">Simulação estimada</p>
+                  <h3 class="section-card-title">Simulador de Financiamento</h3>
+                </div>
+                <div class="system-toggle" role="group" aria-label="Sistema de amortização">
+                  <button type="button" [class.active]="sistema() === 'PRICE'" (click)="setSistema('PRICE')">Price</button>
+                  <button type="button" [class.active]="sistema() === 'SAC'" (click)="setSistema('SAC')">SAC</button>
+                </div>
+              </div>
+
+              <div class="simulator-controls">
+                <div class="control-group">
+                  <label class="form-field">
+                    <span>Entrada (R$)</span>
+                    <input
+                      type="number"
+                      min="0"
+                      [max]="vehicle.preco - 1"
+                      step="500"
+                      [ngModel]="entrada()"
+                      (ngModelChange)="onEntradaInput($event)"
+                    />
+                  </label>
+                  <div class="chip-row">
+                    @for (pct of entradaPresets; track pct) {
+                      <button type="button" class="preset-chip" (click)="applyEntradaPercent(pct)">{{ pct }}%</button>
+                    }
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <span class="control-label">Prazo (meses)</span>
+                  <div class="chip-row">
+                    @for (p of parcelasOptions; track p) {
+                      <button type="button" class="preset-chip" [class.active]="parcelas() === p" (click)="setParcelas(p)">{{ p }}x</button>
+                    }
+                  </div>
+                </div>
+
+                <div class="control-inline-row">
+                  <label class="form-field">
+                    <span>Taxa mensal (% a.m.)</span>
+                    <input
+                      type="number"
+                      min="0"
+                      max="15"
+                      step="0.05"
+                      [ngModel]="taxaMensal()"
+                      (ngModelChange)="onTaxaInput($event)"
+                    />
+                  </label>
+                  <button type="button" class="primary-button simulate-btn" (click)="runSimulation()" [disabled]="isSimulating()">
+                    {{ isSimulating() ? 'Calculando...' : 'Calcular' }}
+                  </button>
+                </div>
+              </div>
+
+              @if (financiamentoError()) {
+                <p class="field-error" role="alert">{{ financiamentoError() }}</p>
+              }
+
+              @if (simulacao(); as sim) {
+                <div class="simulation-result">
+                  <div class="result-highlight">
+                    @if (sim.sistema === 'PRICE') {
+                      <span class="result-label">Parcela fixa ({{ sim.parcelas }}x · Tabela Price)</span>
+                      <strong class="result-value">{{ sim.primeiraParcela | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}<span>/mês</span></strong>
+                    } @else {
+                      <span class="result-label">Parcelas decrescentes ({{ sim.parcelas }}x · SAC)</span>
+                      <strong class="result-value">
+                        {{ sim.primeiraParcela | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+                        <span class="sac-arrow">→</span>
+                        {{ sim.ultimaParcela | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+                      </strong>
+                    }
+                  </div>
+                  <dl class="breakdown-list">
+                    <div><dt>Entrada ({{ sim.percentualEntrada | number:'1.0-1':'pt-BR' }}%)</dt><dd>{{ sim.valorEntrada | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</dd></div>
+                    <div><dt>Valor financiado</dt><dd>{{ sim.valorFinanciado | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</dd></div>
+                    <div><dt>Total de juros</dt><dd>{{ sim.totalJuros | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</dd></div>
+                    <div class="breakdown-total"><dt>Total geral (entrada + parcelas)</dt><dd>{{ sim.totalGeral | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</dd></div>
+                  </dl>
+                  <small class="disclaimer">Valores ilustrativos para simulação. Sujeito à análise de crédito e taxa do banco.</small>
+                </div>
+              }
+            </article>
+
+            <!-- IPVA por Estado e Custo Mensal Estimado -->
+            <article class="detail-section-card financial-card">
+              <div class="financial-header">
+                <div>
+                  <p class="eyebrow">Custo de posse</p>
+                  <h3 class="section-card-title">IPVA e Custo Mensal</h3>
+                </div>
+                @if (custos(); as c) {
+                  <span class="uf-badge">{{ c.estadoSigla }} · {{ c.aliquotaIpva | number:'1.2-2':'pt-BR' }}%</span>
+                }
+              </div>
+
+              <div class="simulator-controls">
+                <div class="cost-controls-grid">
+                  <label class="form-field select-field">
+                    <span>Estado (UF)</span>
+                    <select [ngModel]="selectedEstadoId()" (ngModelChange)="onEstadoChange($event)">
+                      @for (estado of estadosIpva(); track estado.id) {
+                        <option [ngValue]="estado.id">{{ estado.nome }} ({{ estado.sigla }}) — {{ estado.aliquotaIpva | number:'1.2-2':'pt-BR' }}%</option>
+                      }
+                    </select>
+                  </label>
+                  <label class="form-field">
+                    <span>Uso médio (km/mês)</span>
+                    <input
+                      type="number"
+                      min="0"
+                      max="20000"
+                      step="100"
+                      [ngModel]="kmMes()"
+                      (ngModelChange)="onKmMesChange($event)"
+                    />
+                  </label>
+                </div>
+              </div>
+
+              @if (custosError()) {
+                <p class="field-error" role="alert">{{ custosError() }}</p>
+              }
+
+              @if (custos(); as c) {
+                <div class="simulation-result">
+                  <div class="ipva-box" [class.exempt]="c.isentoIpva">
+                    @if (c.isentoIpva) {
+                      <div class="ipva-box-top">
+                        <span class="exempt-pill">Isento de IPVA</span>
+                        <strong>R$ 0,00 / ano</strong>
+                      </div>
+                      @if (c.motivoIsencao) {
+                        <small>{{ c.motivoIsencao }}</small>
+                      }
+                    } @else {
+                      <div class="ipva-box-top">
+                        <span class="result-label">IPVA anual estimado ({{ c.estadoSigla }})</span>
+                        <strong class="ipva-annual">{{ c.ipvaAnual | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong>
+                      </div>
+                      <div class="ipva-payment-options">
+                        <span>À vista (-10%): <strong>{{ c.ipvaAVistaComDesconto | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong></span>
+                        <span>3x de <strong>{{ c.ipvaParcelado3x | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong></span>
+                        <span>10x de <strong>{{ c.ipvaParcelado10x | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong></span>
+                      </div>
+                    }
+                  </div>
+
+                  <dl class="breakdown-list">
+                    <div><dt>IPVA mensalizado</dt><dd>{{ c.ipvaMensalizado | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}/mês</dd></div>
+                    <div><dt>Licenciamento anual ({{ c.taxaLicenciamento | currency:'BRL':'symbol':'1.2-2':'pt-BR' }})</dt><dd>{{ c.licenciamentoMensalizado | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}/mês</dd></div>
+                    <div><dt>Seguro estimado ({{ vehicle.categoriaNome }})</dt><dd>{{ c.seguroMensalEstimado | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}/mês</dd></div>
+                    <div><dt>Combustível ({{ c.kmMes | number:'1.0-0':'pt-BR' }} km · {{ c.consumoMedioKmL | number:'1.1-1':'pt-BR' }} km/L)</dt><dd>{{ c.combustivelMensalEstimado | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}/mês</dd></div>
+                    <div class="breakdown-total"><dt>Custo mensal estimado</dt><dd>{{ c.custoMensalTotalEstimado | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}/mês</dd></div>
+                  </dl>
+                  <small class="disclaimer">Estimativa baseada no preço do veículo e alíquota cadastrada do estado.</small>
+                </div>
+              } @else if (isCalculatingCustos()) {
+                <p class="muted-note">Calculando custos...</p>
+              }
+            </article>
+          </section>
+
+          <!-- Card: Garantia -->
+          @if (vehicle.garantia) {
+            <section class="detail-section-card">
+              <h3 class="section-card-title">Garantia</h3>
+              <p class="garantia-text">
+                <span class="material-symbol" aria-hidden="true">verified_user</span>
+                <span>{{ vehicle.garantia }}</span>
+              </p>
+            </section>
+          }
+
+          <!-- Card: + Informações -->
+          @if (vehicle.descricao) {
+            <section class="detail-section-card">
+              <h3 class="section-card-title">+ Informações</h3>
+              <p class="description-text">{{ vehicle.descricao }}</p>
+            </section>
+          }
+
+          <!-- Seção: Sugestões para você (Veículos similares) -->
+          @if (similares().length > 0) {
+            <section class="similar-section">
+              <header class="similar-heading">
+                <h3>Sugestões para você</h3>
+                <p>Veículos similares</p>
+              </header>
+              <div class="similar-grid">
+                @for (item of similares(); track item.id) {
+                  <a class="similar-card" [routerLink]="['/carros/detalhes', item.id]">
+                    <div class="similar-photo">
+                      @if (item.imagemUrl) {
+                        <img [src]="imageUrl(item.imagemUrl)" [alt]="'Foto de ' + item.nome" />
+                      } @else {
+                        <span class="material-symbol">directions_car</span>
+                      }
+                    </div>
+                    <div class="similar-body">
+                      <span class="similar-category">{{ item.categoriaNome }}</span>
+                      <h4>{{ item.nome }}</h4>
+                      @if (item.versao) {
+                        <p class="similar-version">{{ item.versao }}</p>
+                      }
+                      <div class="similar-meta">
+                        <span>{{ formatYear(item) }}</span>
+                        <span>•</span>
+                        <span>{{ formatKm(item.quilometragem) }}</span>
+                      </div>
+                      <div class="similar-price">
+                        @if (item.precoAnterior && item.precoAnterior > item.preco) {
+                          <small>{{ item.precoAnterior | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</small>
+                        }
+                        <strong>{{ item.preco | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong>
+                      </div>
+                    </div>
+                  </a>
+                }
+              </div>
+            </section>
+          }
+        </div>
       } @else {
         <section class="detail-panel detail-error" role="alert">
           <p>{{ errorMessage() }}</p>

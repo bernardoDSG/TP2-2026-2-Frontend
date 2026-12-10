@@ -5,11 +5,18 @@
     <div class="content-inner">
       <section class="page-heading"><div><h1>{{ isEditing ? 'Editar' : 'Cadastrar' }} {{ isEstado ? 'estado' : 'município' }}</h1></div></section>
       <section class="editor">
-        <div class="editor-heading"><div><h2>{{ isEstado ? 'Dados do estado' : 'Dados do município' }}</h2></div></div>
+        <div class="editor-heading"><div><h2>{{ isEstado ? 'Dados do estado e IPVA' : 'Dados do município' }}</h2></div></div>
         <form [formGroup]="form" (ngSubmit)="save()">
           <label class="form-field"><span>{{ isEstado ? 'Nome do estado' : 'Nome do município' }}</span><input formControlName="nome" maxlength="100" />@if (form.controls.nome.touched && form.controls.nome.invalid) {<small class="field-error">Informe o nome.</small>}</label>
           @if (isEstado) {
             <label class="form-field"><span>Sigla (UF)</span><input formControlName="sigla" maxlength="2" autocapitalize="characters" />@if (form.controls.sigla.touched && form.controls.sigla.invalid) {<small class="field-error">Informe uma UF com duas letras.</small>}</label>
+            <label class="form-field"><span>Alíquota de IPVA (%)</span><input type="number" formControlName="aliquotaIpva" min="0" max="10" step="0.05" /></label>
+            <label class="form-field"><span>Isenção de IPVA a partir de (anos)</span><input type="number" formControlName="anosIsencaoIpva" min="0" max="50" step="1" /></label>
+            <label class="form-field"><span>Taxa anual de licenciamento (R$)</span><input type="number" formControlName="taxaLicenciamento" min="0" step="0.01" /></label>
+            <label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer;">
+              <input type="checkbox" formControlName="isentoEletrico" style="width:16px;height:16px;accent-color:var(--blue);" />
+              <span>Isenção de IPVA para veículos elétricos</span>
+            </label>
           } @else {
             <label class="form-field select-field"><span>Estado</span><select formControlName="estadoId"><option [ngValue]="0" disabled>Selecione um estado</option>@for (estado of estados(); track estado.id) {<option [ngValue]="estado.id">{{ estado.nome }} ({{ estado.sigla }})</option>}</select></label>
             @if (estados().length === 0) {<p class="field-error">Cadastre um estado antes de cadastrar municípios. <a routerLink="/enderecos/estados/cadastro">Cadastrar estado</a></p>}

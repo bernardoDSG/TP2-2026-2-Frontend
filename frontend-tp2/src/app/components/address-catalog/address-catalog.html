@@ -11,10 +11,17 @@
       <section class="inventory-panel">
         <div class="table-wrap">
           @if (activeTab() === 'estados') {
-            <table><thead><tr><th>Estado</th><th>UF</th><th class="actions-heading">Ações</th></tr></thead><tbody>
+            <table><thead><tr><th>Estado</th><th>UF</th><th>IPVA</th><th>Isenção</th><th>Licenciamento</th><th class="actions-heading">Ações</th></tr></thead><tbody>
               @for (estado of estados(); track estado.id) {
-                <tr><td>{{ estado.nome }}</td><td>{{ estado.sigla }}</td><td><div class="row-actions"><a [routerLink]="['/enderecos/estados/editar', estado.id]" aria-label="Editar estado" title="Editar"><span class="material-symbol">edit</span></a><a [routerLink]="['/enderecos/estados/excluir', estado.id]" aria-label="Excluir estado" title="Excluir"><span class="material-symbol">delete</span></a></div></td></tr>
-              } @empty {<tr><td colspan="3" class="empty-state"><strong>Nenhum estado cadastrado</strong></td></tr>}
+                <tr>
+                  <td>{{ estado.nome }}</td>
+                  <td>{{ estado.sigla }}</td>
+                  <td>{{ estado.aliquotaIpva | number:'1.2-2':'pt-BR' }}%</td>
+                  <td>{{ estado.anosIsencaoIpva }} anos{{ estado.isentoEletrico ? ' · Elétrico isento' : '' }}</td>
+                  <td>{{ estado.taxaLicenciamento | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</td>
+                  <td><div class="row-actions"><a [routerLink]="['/enderecos/estados/editar', estado.id]" aria-label="Editar estado" title="Editar"><span class="material-symbol">edit</span></a><a [routerLink]="['/enderecos/estados/excluir', estado.id]" aria-label="Excluir estado" title="Excluir"><span class="material-symbol">delete</span></a></div></td>
+                </tr>
+              } @empty {<tr><td colspan="6" class="empty-state"><strong>Nenhum estado cadastrado</strong></td></tr>}
             </tbody></table>
           } @else {
             <table><thead><tr><th>Município</th><th>Estado</th><th class="actions-heading">Ações</th></tr></thead><tbody>

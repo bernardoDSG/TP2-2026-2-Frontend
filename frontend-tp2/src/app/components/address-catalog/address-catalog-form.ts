@@ -30,6 +30,10 @@ export class AddressCatalogForm {
   protected readonly form = this.formBuilder.nonNullable.group({
     nome: ['', [Validators.required, Validators.maxLength(100)]],
     sigla: ['', this.isEstado ? [Validators.required, Validators.pattern(/^[A-Za-z]{2}$/)] : []],
+    aliquotaIpva: [3, this.isEstado ? [Validators.required, Validators.min(0), Validators.max(10)] : []],
+    anosIsencaoIpva: [15, this.isEstado ? [Validators.required, Validators.min(0), Validators.max(50)] : []],
+    taxaLicenciamento: [150, this.isEstado ? [Validators.required, Validators.min(0)] : []],
+    isentoEletrico: [false],
     estadoId: [0, this.isEstado ? [] : [Validators.required, Validators.min(1)]],
   });
 
@@ -41,7 +45,15 @@ export class AddressCatalogForm {
     if (this.isEditing) {
       if (this.isEstado) {
         this.estadoService.getById(this.id).subscribe({
-          next: (estado) => this.form.patchValue({ nome: estado.nome, sigla: estado.sigla }),
+          next: (estado) =>
+            this.form.patchValue({
+              nome: estado.nome,
+              sigla: estado.sigla,
+              aliquotaIpva: estado.aliquotaIpva,
+              anosIsencaoIpva: estado.anosIsencaoIpva,
+              taxaLicenciamento: estado.taxaLicenciamento,
+              isentoEletrico: estado.isentoEletrico,
+            }),
           error: () => this.errorMessage.set('Não foi possível carregar o estado.'),
         });
       } else {
@@ -59,19 +71,28 @@ export class AddressCatalogForm {
       return;
     }
     const value = this.form.getRawValue();
+    const estadoPayload: EstadoPayload = {
+      nome: value.nome.trim(),
+      sigla: value.sigla.trim().toUpperCase(),
+      aliquotaIpva: Number(value.aliquotaIpva),
+      anosIsencaoIpva: Math.trunc(Number(value.anosIsencaoIpva)),
+      taxaLicenciamento: Number(value.taxaLicenciamento),
+      isentoEletrico: Boolean(value.isentoEletrico),
+    };
     const request$: Observable<Estado | Municipio> = this.isEstado
       ? this.isEditing
-        ? this.estadoService.update(this.id, { nome: value.nome.trim(), sigla: value.sigla.trim().toUpperCase() } satisfies EstadoPayload)
-        : this.estadoService.create({ nome: value.nome.trim(), sigla: value.sigla.trim().toUpperCase() })
+        ? this.estadoService.update(this.id, estadoPayload)
+        : this.estadoService.create(estadoPayload)
       : this.isEditing
         ? this.municipioService.update(this.id, { nome: value.nome.trim(), estadoId: value.estadoId } satisfies MunicipioPayload)
         : this.municipioService.create({ nome: value.nome.trim(), estadoId: value.estadoId });
     this.isSaving.set(true);
     request$.pipe(finalize(() => this.isSaving.set(false))).subscribe({
       next: () => this.router.navigateByUrl(`/enderecos/${this.kind}`),
-      error: (error: { status?: number }) => this.errorMessage.set(
-        error.status === 409 ? `Já existe um ${this.isEstado ? 'estado' : 'município'} com esses dados.` : 'Não foi possível salvar o cadastro.',
-      ),
+      error: (error: { status?: number }) =>
+        this.errorMessage.set(
+          error.status === 409 ? `Já existe um ${this.isEstado ? 'estado' : 'município'} com esses dados.` : 'Não foi possível salvar o cadastro.',
+        ),
     });
   }
 }

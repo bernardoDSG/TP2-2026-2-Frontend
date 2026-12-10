@@ -23,6 +23,7 @@
   align-items: center;
   gap: 11px;
   padding: 0 10px 30px;
+  text-decoration: none;
 }
 
 .sidebar-brand strong {
