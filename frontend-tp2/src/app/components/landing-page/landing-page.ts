@@ -4,6 +4,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { startWith } from 'rxjs';
 import { Carro } from '../../models/car.model';
+import { AuthService } from '../../services/auth.service';
 import { API_BASE_URL } from '../../services/api-url';
 import { CarService } from '../../services/car.service';
 
@@ -18,16 +19,27 @@ export class LandingPage implements OnInit, AfterViewInit {
   private storySteps!: QueryList<ElementRef<HTMLElement>>;
 
   private readonly carService = inject(CarService);
+  protected readonly auth = inject(AuthService);
   private readonly destroyRef = inject(DestroyRef);
   private observer?: IntersectionObserver;
 
   protected readonly featuredCars = signal<Carro[]>([]);
   protected readonly activeIndex = signal(0);
   protected readonly isLoading = signal(true);
+  protected readonly isCheckingSession = signal(true);
+  protected readonly sessionError = signal('');
   protected readonly hasLoadError = signal(false);
   private readonly unavailableImages = signal(new Set<number>());
 
   ngOnInit(): void {
+    this.auth.loadUser().subscribe({
+      next: () => this.isCheckingSession.set(false),
+      error: () => {
+        this.sessionError.set('Não foi possível verificar a sessão.');
+        this.isCheckingSession.set(false);
+      },
+    });
+
     this.carService.getAll(0, 100).subscribe({
       next: (cars) => {
         const categories = new Set<string>();

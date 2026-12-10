@@ -90,6 +90,13 @@
   background: #e9eff7;
 }
 
+.header-account-name {
+  max-width: clamp(56px, 18vw, 220px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .landing-hero {
   position: relative;
   display: flex;

@@ -2,20 +2,37 @@ import { registerLocaleData } from '@angular/common';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
 import localePt from '@angular/common/locales/pt';
+import { signal, WritableSignal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { of } from 'rxjs';
+import { AuthService, AuthenticatedUser } from '../../services/auth.service';
 import { API_BASE_URL } from '../../services/api-url';
 import { LandingPage } from './landing-page';
 
 describe('LandingPage', () => {
   let http: HttpTestingController;
+  let currentUser: WritableSignal<AuthenticatedUser | null>;
 
   beforeAll(() => registerLocaleData(localePt, 'pt-BR'));
 
   beforeEach(async () => {
+    currentUser = signal<AuthenticatedUser | null>(null);
     await TestBed.configureTestingModule({
       imports: [LandingPage],
-      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideRouter([]),
+        {
+          provide: AuthService,
+          useValue: {
+            currentUser: currentUser.asReadonly(),
+            loadUser: () => of(currentUser()),
+            logout: vi.fn(),
+          },
+        },
+      ],
     }).compileComponents();
     http = TestBed.inject(HttpTestingController);
   });
@@ -68,5 +85,26 @@ describe('LandingPage', () => {
     const element = fixture.nativeElement as HTMLElement;
     expect(element.textContent).toContain('Não foi possível carregar as fotos agora');
     expect(element.querySelector('a[href="/carros"]')).toBeTruthy();
+  });
+
+  it('shows the signed-in account instead of the login link', async () => {
+    currentUser.set({
+      subject: 'user-123',
+      username: 'maria@example.com',
+      nome: 'Maria',
+      email: 'maria@example.com',
+      roles: ['CLIENTE'],
+    });
+
+    const fixture = TestBed.createComponent(LandingPage);
+    fixture.detectChanges();
+    http.expectOne(`${API_BASE_URL}/carros?page=0&pageSize=100`).flush([]);
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const element = fixture.nativeElement as HTMLElement;
+    expect(element.querySelector('.header-account-name')?.textContent?.trim()).toBe('Maria');
+    expect(element.querySelector('.header-login')).toBeNull();
+    expect(element.querySelector('.landing-header nav .text-button')?.textContent?.trim()).toBe('Sair');
   });
 });

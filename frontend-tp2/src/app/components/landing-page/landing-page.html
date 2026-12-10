@@ -6,7 +6,21 @@
     </a>
     <nav aria-label="Navegação principal">
       <a class="header-catalog" routerLink="/carros">Catálogo</a>
-      <a class="header-login" routerLink="/login">Entrar <span aria-hidden="true">↗</span></a>
+      @if (auth.currentUser(); as user) {
+        <span class="header-account-name" [title]="user.nome || user.username">
+          {{ user.nome || user.username }}
+        </span>
+        <button class="text-button" type="button" (click)="auth.logout()">Sair</button>
+      } @else {
+        @if (sessionError()) {
+          <span class="header-session-error" role="alert">{{ sessionError() }}</span>
+        }
+        @if (isCheckingSession()) {
+          <span class="header-session-status" role="status">Verificando sessão...</span>
+        } @else {
+          <a class="header-login" routerLink="/login">Entrar <span aria-hidden="true">↗</span></a>
+        }
+      }
     </nav>
   </header>
 
