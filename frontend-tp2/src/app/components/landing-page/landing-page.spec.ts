@@ -22,7 +22,7 @@ describe('LandingPage', () => {
 
   afterEach(() => http.verify());
 
-  it('shows up to three cars with photos and links to their details', async () => {
+  it('shows one photographed representative per category, with category-specific copy', async () => {
     const fixture = TestBed.createComponent(LandingPage);
     fixture.detectChanges();
 
@@ -31,7 +31,7 @@ describe('LandingPage', () => {
       { id: 1, nome: 'Toyota Corolla', nomeCarro: 'Corolla', marcaNome: 'Toyota', categoriaNome: 'Sedan', statusUso: 'SEMINOVO', imagemUrl: '/carros/1/imagem', preco: 100 },
       { id: 2, nome: 'Honda Civic', nomeCarro: 'Civic', marcaNome: 'Honda', categoriaNome: 'Sedan', statusUso: 'USADO', imagemUrl: '/carros/2/imagem', preco: 200 },
       { id: 3, nome: 'Onix', nomeCarro: 'Onix', marcaNome: 'Chevrolet', categoriaNome: 'Hatch', statusUso: 'SEMINOVO', imagemUrl: '/carros/3/imagem', preco: 300 },
-      { id: 4, nome: 'HB20', nomeCarro: 'HB20', marcaNome: 'Hyundai', categoriaNome: 'Hatch', statusUso: 'USADO', imagemUrl: '/carros/4/imagem', preco: 400 },
+      { id: 4, nome: 'Kicks', nomeCarro: 'Kicks', marcaNome: 'Nissan', categoriaNome: 'SUV', statusUso: 'USADO', imagemUrl: '/carros/4/imagem', preco: 400 },
       { id: 5, nome: 'Sem foto', nomeCarro: 'Sem foto', marcaNome: 'Marca', categoriaNome: 'SUV', statusUso: 'USADO', imagemUrl: null, preco: 500 },
     ]);
 
@@ -41,6 +41,14 @@ describe('LandingPage', () => {
     const element = fixture.nativeElement as HTMLElement;
     expect(element.querySelectorAll('.story-step').length).toBe(3);
     expect(element.querySelectorAll('.story-car img').length).toBe(3);
+    expect([...element.querySelectorAll('.story-step .landing-eyebrow')].map((node) => node.textContent?.split('·')[1]?.trim()))
+      .toEqual(['Sedan', 'Hatch', 'SUV']);
+    expect(element.querySelectorAll('.step-description')[0].textContent)
+      .not.toBe(element.querySelectorAll('.step-description')[1].textContent);
+    expect(element.querySelectorAll('.step-description')[1].textContent)
+      .not.toBe(element.querySelectorAll('.step-description')[2].textContent);
+    expect(element.querySelector('.story-steps')?.textContent).not.toContain('R$');
+    expect(element.querySelector('.story-steps')?.textContent).not.toContain('Seminovo');
     expect(element.querySelector('[routerLink="/carros"]')).toBeTruthy();
     expect(element.querySelector('a[href="/carros/detalhes/1"]')).toBeTruthy();
   });

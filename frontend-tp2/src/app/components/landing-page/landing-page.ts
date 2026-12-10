@@ -30,7 +30,14 @@ export class LandingPage implements OnInit, AfterViewInit {
   ngOnInit(): void {
     this.carService.getAll(0, 100).subscribe({
       next: (cars) => {
-        this.featuredCars.set(cars.filter((car) => car.imagemUrl).slice(0, 3));
+        const categories = new Set<string>();
+        const representatives = cars.filter((car) => {
+          const category = car.categoriaNome.trim().toLocaleLowerCase();
+          if (!car.imagemUrl || categories.has(category)) return false;
+          categories.add(category);
+          return true;
+        });
+        this.featuredCars.set(representatives.slice(0, 3));
         this.isLoading.set(false);
       },
       error: () => {
@@ -52,6 +59,19 @@ export class LandingPage implements OnInit, AfterViewInit {
 
   protected imageAvailable(car: Carro): boolean {
     return !this.unavailableImages().has(car.id);
+  }
+
+  protected categoryDescription(categoryName: string): string {
+    switch (categoryName.trim().toLocaleUpperCase()) {
+      case 'HATCH':
+        return 'Ágil e compacto, combina praticidade urbana com a liberdade de mudar de rota sem complicação.';
+      case 'SEDAN':
+        return 'Espaço e elegância em equilíbrio, com conforto para aproveitar cada trajeto.';
+      case 'SUV':
+        return 'Versatilidade e presença para abrir espaço a novos planos, dentro e fora da cidade.';
+      default:
+        return `Uma categoria para descobrir novas possibilidades ao volante de um ${categoryName}.`;
+    }
   }
 
   protected markImageUnavailable(carId: number): void {

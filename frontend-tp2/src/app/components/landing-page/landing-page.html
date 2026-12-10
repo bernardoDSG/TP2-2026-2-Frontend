@@ -94,13 +94,7 @@
               <p class="step-number">0{{ index + 1 }} <span>— 0{{ featuredCars().length }}</span></p>
               <p class="landing-eyebrow">{{ car.marcaNome }} · {{ car.categoriaNome }}</p>
               <h3>{{ car.nomeCarro || car.nome }}</h3>
-              <p class="step-description">
-                Uma presença marcante, pensada para transformar cada trajeto em parte da experiência.
-              </p>
-              <div class="step-meta">
-                <span>{{ car.statusUso === 'SEMINOVO' ? 'Seminovo' : 'Usado' }}</span>
-                <span>{{ car.preco | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</span>
-              </div>
+              <p class="step-description">{{ categoryDescription(car.categoriaNome) }}</p>
               <a class="text-link" [routerLink]="['/carros/detalhes', car.id]">
                 Conhecer este carro <span aria-hidden="true">↗</span>
               </a>
