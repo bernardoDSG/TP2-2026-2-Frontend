@@ -3,11 +3,9 @@
 }
 
 .landing-page {
-  --night: #071321;
-  --night-soft: #0e2031;
-  --paper: #f2f0eb;
-  --ink: #122335;
-  --accent: #b4c5ff;
+  --paper: #f4f7fb;
+  --ink: #17283d;
+  --accent: #174caa;
   overflow: clip;
   background: var(--paper);
   color: var(--ink);
@@ -25,7 +23,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 clamp(22px, 6vw, 92px);
-  color: #fff;
+  color: var(--ink);
 }
 
 .landing-brand,
@@ -43,8 +41,17 @@
   text-decoration: none;
 }
 
-.landing-brand img {
+.landing-monogram {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid #174caa24;
   border-radius: 8px;
+  background: #e8eef8;
+  color: var(--blue);
+  font: 700 17px 'Montserrat', sans-serif;
+  letter-spacing: 0;
 }
 
 .landing-header nav {
@@ -72,15 +79,15 @@
   min-height: 40px;
   align-items: center;
   gap: 13px;
-  border: 1px solid #ffffff50;
+  border: 1px solid #8995a5;
   border-radius: 999px;
   padding: 0 17px;
   transition: background-color 180ms ease, border-color 180ms ease;
 }
 
 .header-login:hover {
-  border-color: #fff;
-  background: #ffffff12;
+  border-color: var(--blue);
+  background: #e9eff7;
 }
 
 .landing-hero {
@@ -93,16 +100,16 @@
   overflow: hidden;
   padding: 120px clamp(22px, 10vw, 150px) 118px;
   background:
-    radial-gradient(ellipse at 73% 56%, #213b5070 0, transparent 37%),
-    linear-gradient(115deg, var(--night) 5%, #0b1b2b 59%, #122a3a 100%);
-  color: #fff;
+    radial-gradient(ellipse at 73% 56%, #dce8f8 0, transparent 37%),
+    linear-gradient(115deg, #fff 5%, var(--paper) 59%, #edf3fa 100%);
+  color: var(--ink);
 }
 
 .hero-copy {
   position: relative;
   z-index: 2;
   width: min(520px, 53%);
-  margin-top: -22px;
+  margin-top: 18px;
 }
 
 .landing-eyebrow {
@@ -115,7 +122,7 @@
 }
 
 .landing-hero .landing-eyebrow {
-  color: var(--accent);
+  color: var(--blue);
 }
 
 .hero-copy h1,
@@ -136,7 +143,7 @@
 .hero-description {
   max-width: 350px;
   margin: 23px 0 0;
-  color: #bdc7d2;
+  color: var(--text-muted);
   font-size: 14px;
   line-height: 1.8;
 }
@@ -168,19 +175,19 @@
 }
 
 .button-light {
-  background: #fff;
-  color: var(--night);
+  background: var(--blue);
+  color: #fff;
 }
 
 .button-light:hover {
-  background: #dce5f2;
+  background: var(--blue-hover);
 }
 
 .hero-scroll {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: #d3dbe5;
+  color: var(--text-muted);
   font-size: 11px;
   text-decoration: none;
 }
@@ -190,7 +197,7 @@
   width: 27px;
   height: 27px;
   place-items: center;
-  border: 1px solid #ffffff50;
+  border: 1px solid var(--outline);
   border-radius: 50%;
 }
 
@@ -209,9 +216,9 @@
   position: absolute;
   width: min(65vw, 740px);
   aspect-ratio: 1;
-  border: 1px solid #ffffff10;
+  border: 1px solid #17283d12;
   border-radius: 50%;
-  box-shadow: 0 0 0 70px #ffffff04, 0 0 0 140px #ffffff03;
+  box-shadow: 0 0 0 70px #17283d04, 0 0 0 140px #17283d03;
 }
 
 .hero-car {
@@ -220,12 +227,12 @@
   width: min(100%, 850px);
   max-height: 90%;
   object-fit: contain;
-  filter: drop-shadow(0 28px 36px #00000055);
+  filter: drop-shadow(0 28px 36px #17283d30);
   animation: car-arrive 850ms cubic-bezier(0.2, 0.75, 0.3, 1) both;
 }
 
 .hero-car-placeholder {
-  color: #ffffff10;
+  color: #174caa10;
   font: 800 clamp(180px, 32vw, 440px)/1 'Montserrat', sans-serif;
 }
 
@@ -237,14 +244,14 @@
   display: flex;
   align-items: center;
   gap: 11px;
-  color: #fff;
+  color: var(--ink);
   font: 11px 'JetBrains Mono', monospace;
 }
 
 .hero-index i {
   width: 45px;
   height: 1px;
-  background: #ffffff70;
+  background: #8995a5;
 }
 
 .hero-bottom {
@@ -254,7 +261,7 @@
   left: clamp(22px, 6vw, 92px);
   display: flex;
   justify-content: space-between;
-  color: #a4afbd;
+  color: #536174;
   font: 9px 'JetBrains Mono', monospace;
   text-transform: uppercase;
 }
@@ -437,9 +444,9 @@
   overflow: hidden;
   padding: 90px 22px;
   background:
-    radial-gradient(ellipse at 50% 120%, #b4c5ff29, transparent 47%),
-    var(--night);
-  color: #fff;
+    radial-gradient(ellipse at 50% 120%, #dce8f8 0, transparent 47%),
+    #fff;
+  color: var(--ink);
   text-align: center;
 }
 
@@ -447,7 +454,7 @@
   position: absolute;
   right: -5vw;
   bottom: -31vw;
-  color: #ffffff07;
+  color: #174caa08;
   font: 800 min(73vw, 900px)/0.8 'Montserrat', sans-serif;
   pointer-events: none;
 }
@@ -460,21 +467,21 @@
 }
 
 .final-cta .landing-eyebrow {
-  color: var(--accent);
+  color: var(--blue);
 }
 
 .final-cta h2 {
-  color: #fff;
+  color: var(--ink);
 }
 
 .button-dark {
   margin-top: 31px;
-  background: var(--accent);
-  color: var(--night);
+  background: var(--blue);
+  color: #fff;
 }
 
 .button-dark:hover {
-  background: #d1dcff;
+  background: var(--blue-hover);
 }
 
 .landing-footer {
@@ -482,13 +489,14 @@
   justify-content: space-between;
   gap: 20px;
   padding: 18px clamp(22px, 6vw, 92px);
-  background: #050e19;
-  color: #aab5c2;
+  border-top: 1px solid var(--border);
+  background: #fff;
+  color: var(--text-muted);
   font-size: 10px;
 }
 
 .landing-footer .footer-brand {
-  color: #fff;
+  color: var(--blue);
   font: 700 10px 'Montserrat', sans-serif;
   letter-spacing: 0.16em;
 }
@@ -518,7 +526,7 @@
 
   .hero-copy {
     width: min(530px, 90%);
-    margin-top: -160px;
+    margin-top: -140px;
   }
 
   .hero-copy h1 {
@@ -606,7 +614,7 @@
 
   .hero-copy {
     width: 100%;
-    margin-top: -175px;
+    margin-top: -155px;
   }
 
   .hero-copy h1 {
