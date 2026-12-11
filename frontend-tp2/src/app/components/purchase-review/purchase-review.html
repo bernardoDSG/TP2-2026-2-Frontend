@@ -25,7 +25,10 @@
                   <h2>{{ purchase.carroNome }}</h2>
                   <span class="purchase-status" [class.purchase-paid]="purchase.status === 'PAGA'">{{ statusLabel(purchase.status) }}</span>
                 </div>
-                <strong>{{ purchase.valor | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong>
+                <div>
+                  <span class="eyebrow">Taxa de reserva</span>
+                  <strong>{{ purchase.valor | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong>
+                </div>
               </div>
               <dl>
                 <div><dt>Cliente</dt><dd>{{ purchase.compradorEmail }}</dd></div>

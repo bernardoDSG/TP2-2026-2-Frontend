@@ -69,4 +69,8 @@ export class PurchaseService {
   cancel(id: number): Observable<CompraAdminAction> {
     return this.http.post<CompraAdminAction>(`${API_BASE_URL}/compras/${id}/cancelar`, {});
   }
+
+  cancelForCustomer(id: number): Observable<MinhaCompra> {
+    return this.http.post<MinhaCompra>(`${API_BASE_URL}/compras/${id}/cancelar`, {});
+  }
 }

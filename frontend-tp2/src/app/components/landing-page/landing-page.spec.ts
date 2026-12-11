@@ -104,6 +104,7 @@ describe('LandingPage', () => {
 
     const element = fixture.nativeElement as HTMLElement;
     expect(element.querySelector('.header-account-name')?.textContent?.trim()).toBe('Maria');
+    expect(element.querySelector('.header-account-actions')).toBeTruthy();
     expect(element.querySelector('.header-login')).toBeNull();
     expect(element.querySelector('.landing-header nav .text-button')?.textContent?.trim()).toBe('Sair');
   });

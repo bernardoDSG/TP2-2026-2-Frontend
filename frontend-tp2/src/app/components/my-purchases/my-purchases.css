@@ -1,5 +1,6 @@
 .orders-empty,
 .orders-error,
+.orders-notice,
 .order-card {
   border: 1px solid var(--border);
   padding: 18px;
@@ -15,6 +16,10 @@
 
 .orders-error {
   color: var(--red);
+}
+
+.orders-notice {
+  color: var(--success-text);
 }
 
 .orders-list {
@@ -60,6 +65,13 @@
 
 .order-card .primary-button {
   justify-self: start;
+}
+
+.order-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 @media (max-width: 600px) {

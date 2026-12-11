@@ -19,6 +19,8 @@ export class MyPurchases {
   protected readonly purchases = signal<MinhaCompra[]>([]);
   protected readonly loading = signal(true);
   protected readonly errorMessage = signal('');
+  protected readonly busyId = signal<number | null>(null);
+  protected readonly notice = signal('');
 
   constructor() {
     this.load();
@@ -42,5 +44,29 @@ export class MyPurchases {
       case 'CANCELADA': return 'Reserva cancelada';
       default: return 'Aguardando pagamento';
     }
+  }
+
+  protected cancelReservation(purchase: MinhaCompra): void {
+    if (!window.confirm(`Deseja cancelar a reserva do ${purchase.carroNome}?`)) return;
+
+    this.busyId.set(purchase.id);
+    this.errorMessage.set('');
+    this.notice.set('');
+    this.purchaseService.cancelForCustomer(purchase.id).pipe(
+      takeUntilDestroyed(this.destroyRef),
+      finalize(() => this.busyId.set(null)),
+    ).subscribe({
+      next: () => {
+        this.notice.set('Reserva cancelada. O veículo voltou a ficar disponível.');
+        this.load();
+      },
+      error: (error: { status?: number }) => {
+        this.errorMessage.set(error.status === 403
+          ? 'Esta reserva pertence a outro usuário.'
+          : error.status === 409
+            ? 'Esta reserva não pode mais ser cancelada.'
+            : 'Não foi possível cancelar a reserva. Tente novamente.');
+      },
+    });
   }
 }

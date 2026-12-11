@@ -9,6 +9,7 @@
       </section>
 
       @if (errorMessage()) { <p class="orders-error" role="alert">{{ errorMessage() }}</p> }
+      @if (notice()) { <p class="orders-notice" role="status">{{ notice() }}</p> }
       @if (loading()) {
         <section class="orders-empty" aria-live="polite">Carregando suas reservas...</section>
       } @else if (purchases().length === 0) {
@@ -25,11 +26,18 @@
                 <span class="order-status" [class.order-paid]="purchase.status === 'PAGA'">{{ statusLabel(purchase.status) }}</span>
               </div>
               <div class="order-details">
-                <span>Valor: {{ purchase.valor | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</span>
+                <span>Taxa de reserva: {{ purchase.valor | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</span>
                 <span>Data: {{ purchase.criadaEm | date:'short':'-0300':'pt-BR' }}</span>
               </div>
               @if (purchase.status === 'AGUARDANDO_PAGAMENTO') {
-                <a class="primary-button" [routerLink]="['/checkout', purchase.carroId]">Continuar pagamento</a>
+                <div class="order-actions">
+                  <a class="primary-button" [routerLink]="['/checkout', purchase.carroId]">Continuar pagamento</a>
+                  <button class="secondary-button" type="button"
+                    [disabled]="busyId() === purchase.id"
+                    (click)="cancelReservation(purchase)">
+                    {{ busyId() === purchase.id ? 'Cancelando...' : 'Cancelar reserva' }}
+                  </button>
+                </div>
               }
             </article>
           }

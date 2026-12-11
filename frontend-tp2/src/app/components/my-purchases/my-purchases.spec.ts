@@ -54,7 +54,10 @@ describe('MyPurchases', () => {
         },
         {
           provide: PurchaseService,
-          useValue: { listMine: () => of(purchases) },
+          useValue: {
+            listMine: () => of(purchases),
+            cancelForCustomer: () => of(purchases[0]),
+          },
         },
       ],
     });
@@ -70,5 +73,7 @@ describe('MyPurchases', () => {
     expect(cards[1].textContent).toContain('Pagamento confirmado');
     expect(cards[2].textContent).toContain('Reserva cancelada');
     expect(page.textContent).not.toContain('Confirmar recebimento');
+    expect(cards[0].textContent).toContain('Cancelar reserva');
+    expect(cards[1].textContent).not.toContain('Cancelar reserva');
   });
 });

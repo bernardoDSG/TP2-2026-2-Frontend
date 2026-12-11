@@ -4,7 +4,7 @@
     <header class="topbar"><div><strong>Pagamento Pix</strong></div></header>
     <div class="content-inner">
       <section class="page-heading">
-        <div><p class="eyebrow">Compra / Pagamento</p><h1>Finalize sua compra</h1></div>
+        <div><p class="eyebrow">Reserva / Pagamento</p><h1>Finalize a taxa de reserva</h1></div>
         <a class="secondary-button" routerLink="/carros">Voltar ao catálogo</a>
       </section>
 
@@ -20,6 +20,7 @@
           <div class="pix-order-summary">
             <p class="eyebrow">Compra #{{ order.id }}</p>
             <h2>{{ order.carroNome }}</h2>
+            <p class="eyebrow">Taxa de reserva</p>
             <p class="pix-amount">{{ order.valor | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</p>
             <p class="pix-status" [class.pix-paid]="order.status === 'PAGA'" aria-live="polite">{{ formatStatus(order.status) }}</p>
           </div>
