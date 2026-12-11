@@ -39,6 +39,7 @@ h1 {
 }
 .description,
 .status,
+.forgot-password,
 .register-link {
   color: var(--text-muted);
   font-size: 13px;
@@ -98,6 +99,8 @@ form {
   margin: 20px 0 0;
   text-align: center;
 }
+.forgot-password { margin: 16px 0 0; text-align: right; }
+.forgot-password a { color: var(--blue); }
 .register-link a {
   color: var(--blue);
 }

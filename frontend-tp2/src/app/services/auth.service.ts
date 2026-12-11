@@ -80,6 +80,10 @@ export class AuthService {
     return this.http.post<void>(`${API_BASE_URL}/auth/register`, request);
   }
 
+  requestPasswordReset(email: string): Observable<void> {
+    return this.http.post<void>(`${API_BASE_URL}/auth/forgot-password`, { email });
+  }
+
   refreshSession(): Observable<void> {
     if (!this.refreshRequest) {
       this.refreshRequest = this.http.post<void>(`${API_BASE_URL}/auth/refresh`, {}).pipe(

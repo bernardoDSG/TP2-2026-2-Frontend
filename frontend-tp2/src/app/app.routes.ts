@@ -25,6 +25,7 @@ import { statusUsosResolver } from './resolvers/status-usos.resolver';
 import { categoriasResolver } from './resolvers/categorias.resolver';
 import { YardMap } from './components/yard-map/yard-map';
 import { Login } from './components/login/login';
+import { ForgotPassword } from './components/forgot-password/forgot-password';
 import { Register } from './components/register/register';
 import { Forbidden } from './components/forbidden/forbidden';
 import { PixCheckout } from './components/pix-checkout/pix-checkout';
@@ -38,6 +39,7 @@ const customerOnly = { canActivate: [authGuard, roleGuard], data: { roles: ['CLI
 
 export const routes: Routes = [
 	{ path: 'login', component: Login },
+	{ path: 'esqueci-a-senha', component: ForgotPassword },
 	{ path: 'cadastro', component: Register },
 	{ path: 'forbidden', component: Forbidden },
 	{ path: '', component: LandingPage },
