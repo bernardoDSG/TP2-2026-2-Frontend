@@ -5,12 +5,13 @@ import { API_BASE_URL } from './auth.service';
 
 export interface Compra {
   id: number;
-  status: 'AGUARDANDO_PAGAMENTO' | 'PAGA' | 'CANCELADA';
+  status: 'AGUARDANDO_PAGAMENTO' | 'PAGA' | 'CANCELADA' | 'EXPIRADA';
   valor: number;
   carroNome: string;
   pixTxid: string;
   pixCopiaECola: string | null;
   criadaEm: string;
+  expiraEm: string | null;
 }
 
 export interface CompraAdmin {
@@ -21,6 +22,7 @@ export interface CompraAdmin {
   compradorEmail: string;
   pixTxid: string;
   criadaEm: string;
+  expiraEm: string | null;
 }
 
 export interface CompraAdminAction {
@@ -31,15 +33,17 @@ export interface CompraAdminAction {
   compradorEmail: string;
   pixTxid: string;
   criadaEm: string;
+  expiraEm: string | null;
 }
 
 export interface MinhaCompra {
   id: number;
   carroId: number;
-  status: 'AGUARDANDO_PAGAMENTO' | 'PAGA' | 'CANCELADA';
+  status: 'AGUARDANDO_PAGAMENTO' | 'PAGA' | 'CANCELADA' | 'EXPIRADA';
   valor: number;
   carroNome: string;
   criadaEm: string;
+  expiraEm: string | null;
 }
 
 @Injectable({ providedIn: 'root' })

@@ -42,6 +42,7 @@ export class MyPurchases {
     switch (status) {
       case 'PAGA': return 'Pagamento confirmado';
       case 'CANCELADA': return 'Reserva cancelada';
+      case 'EXPIRADA': return 'Reserva expirada';
       default: return 'Aguardando pagamento';
     }
   }
@@ -57,7 +58,7 @@ export class MyPurchases {
       finalize(() => this.busyId.set(null)),
     ).subscribe({
       next: () => {
-        this.notice.set('Reserva cancelada. O veículo voltou a ficar disponível.');
+        this.notice.set('Cobrança cancelada no Mercado Pago. O veículo voltou a ficar disponível.');
         this.load();
       },
       error: (error: { status?: number }) => {

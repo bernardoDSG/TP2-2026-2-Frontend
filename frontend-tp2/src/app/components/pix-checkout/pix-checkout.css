@@ -68,6 +68,17 @@
   font-size: 12px;
 }
 
+.pix-countdown {
+  color: var(--text);
+  font-size: 13px;
+}
+
+.pix-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 .pix-warning {
   border-left: 3px solid var(--blue);
   padding: 10px 12px;

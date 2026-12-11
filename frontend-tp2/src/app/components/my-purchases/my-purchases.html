@@ -28,6 +28,9 @@
               <div class="order-details">
                 <span>Taxa de reserva: {{ purchase.valor | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</span>
                 <span>Data: {{ purchase.criadaEm | date:'short':'-0300':'pt-BR' }}</span>
+                @if (purchase.status === 'AGUARDANDO_PAGAMENTO' && purchase.expiraEm) {
+                  <span>Expira às {{ purchase.expiraEm | date:'HH:mm:ss':'-0300':'pt-BR' }}</span>
+                }
               </div>
               @if (purchase.status === 'AGUARDANDO_PAGAMENTO') {
                 <div class="order-actions">

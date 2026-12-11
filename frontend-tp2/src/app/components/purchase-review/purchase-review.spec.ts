@@ -10,7 +10,7 @@ import { PurchaseReview } from './purchase-review';
 describe('PurchaseReview', () => {
   beforeAll(() => registerLocaleData(localePt, 'pt-BR'));
 
-  it('shows pending and paid reservations, with confirmation controls only on pending ones', () => {
+  it('shows pending and paid reservations, with provider sync only on pending ones', () => {
     const purchases: CompraAdmin[] = [
       {
         id: 1,
@@ -20,6 +20,7 @@ describe('PurchaseReview', () => {
         compradorEmail: 'cliente@example.com',
         pixTxid: 'TXID-PENDENTE',
         criadaEm: '2026-12-01T10:00:00Z',
+        expiraEm: '2026-12-01T10:02:00Z',
       },
       {
         id: 2,
@@ -29,6 +30,7 @@ describe('PurchaseReview', () => {
         compradorEmail: 'outro@example.com',
         pixTxid: 'TXID-PAGO',
         criadaEm: '2026-12-02T10:00:00Z',
+        expiraEm: null,
       },
     ];
 
@@ -48,7 +50,7 @@ describe('PurchaseReview', () => {
         },
         {
           provide: PurchaseService,
-          useValue: { listForAdmin: () => of(purchases) },
+          useValue: { listForAdmin: () => of(purchases), confirm: () => of(purchases[0]) },
         },
       ],
     });
@@ -59,10 +61,8 @@ describe('PurchaseReview', () => {
     const cards = [...(fixture.nativeElement as HTMLElement).querySelectorAll('article.purchase-card')];
     expect(cards).toHaveLength(2);
     expect(cards[0].textContent).toContain('Aguardando pagamento');
-    expect(cards[0].querySelector('.confirm-check')).not.toBeNull();
-    expect(cards[0].textContent).toContain('Confirmar recebimento');
+    expect(cards[0].textContent).toContain('Consultar pagamento');
     expect(cards[1].textContent).toContain('Pagamento confirmado');
-    expect(cards[1].querySelector('.confirm-check')).toBeNull();
-    expect(cards[1].textContent).not.toContain('Confirmar recebimento');
+    expect(cards[1].textContent).not.toContain('Consultar pagamento');
   });
 });

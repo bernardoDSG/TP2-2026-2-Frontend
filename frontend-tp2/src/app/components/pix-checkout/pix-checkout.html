@@ -36,9 +36,21 @@
                 <textarea id="pix-copy-code" readonly [value]="order.pixCopiaECola"></textarea>
                 <button class="primary-button" type="button" (click)="copyPixCode()">{{ copied() ? 'Código copiado' : 'Copiar código Pix' }}</button>
               }
-              <p class="pix-waiting">Referência Pix: {{ order.pixTxid }}</p>
-              <p class="pix-warning">Este QR Pix estático não expira automaticamente. A reserva e a confirmação são manuais: o administrador só aprovará após verificar o crédito no extrato da conta Nubank PJ. Comprovantes enviados pelo cliente não confirmam o pagamento.</p>
-              <button class="secondary-button" type="button" (click)="refreshStatus()">Atualizar status</button>
+              <p class="pix-waiting">Referência do pagamento: {{ order.pixTxid }}</p>
+              @if (order.expiraEm) {
+                @if (remainingSeconds() !== null && remainingSeconds()! > 0) {
+                  <p class="pix-countdown" aria-live="off">Tempo restante: <strong>{{ formattedRemaining() }}</strong> (até {{ order.expiraEm | date:'HH:mm:ss':'-0300':'pt-BR' }})</p>
+                } @else {
+                  <p class="pix-countdown">Prazo encerrado; aguardando confirmação do Mercado Pago.</p>
+                }
+              }
+              <p class="pix-warning">A reserva expira em dois minutos. Nesse prazo, o Mercado Pago confirma o pagamento ou o backend solicita o cancelamento da cobrança. Se o provedor já tiver aprovado o pagamento, a compra será concluída. Se o cancelamento não puder ser confirmado, a reserva permanece bloqueada até a reconciliação.</p>
+              <div class="pix-actions">
+                <button class="secondary-button" type="button" (click)="refreshStatus()">Atualizar status</button>
+                <button class="secondary-button" type="button" [disabled]="isCancelling()" (click)="cancelReservation()">
+                  {{ isCancelling() ? 'Cancelando...' : 'Cancelar reserva' }}
+                </button>
+              </div>
             </div>
           } @else if (order.status === 'PAGA') {
             <div class="pix-success" role="status">
@@ -46,9 +58,14 @@
               <p>Pagamento confirmado. O veículo foi marcado como vendido.</p>
               <a class="primary-button" routerLink="/carros">Voltar ao catálogo</a>
             </div>
+          } @else if (order.status === 'EXPIRADA') {
+            <div class="pix-error" role="status">
+              <p>O prazo terminou e o Mercado Pago confirmou o encerramento da cobrança. O veículo voltou a ficar disponível.</p>
+              <a class="secondary-button" routerLink="/carros">Voltar ao catálogo</a>
+            </div>
           } @else {
             <div class="pix-error" role="status">
-              <p>Esta reserva foi cancelada. O QR Pix estático não pode ser revogado: não faça o pagamento. Se você já pagou, entre em contato com o administrador para conferência e eventual devolução.</p>
+              <p>Esta reserva foi cancelada e o Mercado Pago confirmou o cancelamento da cobrança.</p>
               <a class="secondary-button" routerLink="/carros">Voltar ao catálogo</a>
             </div>
           }

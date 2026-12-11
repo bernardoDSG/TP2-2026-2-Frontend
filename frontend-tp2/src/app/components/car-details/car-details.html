@@ -86,6 +86,8 @@
                   <a class="danger-button" [routerLink]="['/carros/excluir', vehicle.id]">Excluir carro</a>
                 } @else if (vehicle.statusVenda === 'DISPONIVEL') {
                   <a class="primary-button" [routerLink]="['/checkout', vehicle.id]">Pagar com Pix</a>
+                } @else if (vehicle.statusVenda === 'RESERVADO' && auth.isCliente()) {
+                  <a class="secondary-button" routerLink="/meus-pedidos">Ver minhas reservas</a>
                 }
                 @if (vehicle.imagemUrl) {
                   <a class="secondary-button" [href]="imageDownloadUrl(vehicle.id)">Baixar imagem</a>

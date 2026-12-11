@@ -19,6 +19,7 @@ describe('MyPurchases', () => {
         valor: 100,
         carroNome: 'Toyota Corolla',
         criadaEm: '2026-12-01T10:00:00Z',
+        expiraEm: '2026-12-01T10:02:00Z',
       },
       {
         id: 2,
@@ -27,6 +28,7 @@ describe('MyPurchases', () => {
         valor: 200,
         carroNome: 'Honda Civic',
         criadaEm: '2026-12-02T10:00:00Z',
+        expiraEm: null,
       },
       {
         id: 3,
@@ -35,6 +37,16 @@ describe('MyPurchases', () => {
         valor: 300,
         carroNome: 'Nissan Kicks',
         criadaEm: '2026-12-03T10:00:00Z',
+        expiraEm: null,
+      },
+      {
+        id: 4,
+        carroId: 13,
+        status: 'EXPIRADA',
+        valor: 400,
+        carroNome: 'Fiat Argo',
+        criadaEm: '2026-12-04T10:00:00Z',
+        expiraEm: '2026-12-04T10:02:00Z',
       },
     ];
 
@@ -68,10 +80,11 @@ describe('MyPurchases', () => {
     const page = fixture.nativeElement as HTMLElement;
     const cards = [...page.querySelectorAll('article.order-card')];
     expect(page.textContent).toContain('Minhas reservas');
-    expect(cards).toHaveLength(3);
+    expect(cards).toHaveLength(4);
     expect(cards[0].textContent).toContain('Aguardando pagamento');
     expect(cards[1].textContent).toContain('Pagamento confirmado');
     expect(cards[2].textContent).toContain('Reserva cancelada');
+    expect(cards[3].textContent).toContain('Reserva expirada');
     expect(page.textContent).not.toContain('Confirmar recebimento');
     expect(cards[0].textContent).toContain('Cancelar reserva');
     expect(cards[1].textContent).not.toContain('Cancelar reserva');

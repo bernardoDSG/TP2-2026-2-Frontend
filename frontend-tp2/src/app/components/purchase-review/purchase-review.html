@@ -8,7 +8,7 @@
         <button class="secondary-button" type="button" (click)="load()" [disabled]="loading()">Atualizar lista</button>
       </section>
 
-      <p class="review-warning">Confirme somente após localizar o crédito no extrato da conta Nubank PJ. Não aceite comprovantes ou capturas de tela como prova. O QR Pix estático não expira nem pode ser revogado; ao cancelar, avise o cliente para não pagar.</p>
+      <p class="review-warning">Os pagamentos são confirmados automaticamente pelo webhook do Mercado Pago. Use “Consultar pagamento” para sincronizar o estado diretamente com o provedor; o backend nunca aprova apenas com base em comprovante ou ação do cliente.</p>
       @if (notice()) { <p class="review-notice" role="status">{{ notice() }}</p> }
       @if (errorMessage()) { <p class="review-error" role="alert">{{ errorMessage() }}</p> }
       @if (loading()) {
@@ -33,16 +33,15 @@
               <dl>
                 <div><dt>Cliente</dt><dd>{{ purchase.compradorEmail }}</dd></div>
                 <div><dt>Reservada em</dt><dd>{{ purchase.criadaEm | date:'short':'-0300':'pt-BR' }}</dd></div>
-                <div><dt>Referência Pix</dt><dd>{{ purchase.pixTxid }}</dd></div>
+                @if (purchase.status === 'AGUARDANDO_PAGAMENTO' && purchase.expiraEm) {
+                  <div><dt>Expira às</dt><dd>{{ purchase.expiraEm | date:'HH:mm:ss':'-0300':'pt-BR' }}</dd></div>
+                }
+                <div><dt>Referência do pagamento</dt><dd>{{ purchase.pixTxid }}</dd></div>
               </dl>
               @if (purchase.status === 'AGUARDANDO_PAGAMENTO') {
-                <label class="confirm-check">
-                  <input type="checkbox" [checked]="confirmedPayment().has(purchase.id)" (change)="setPaymentChecked(purchase.id, $event)" />
-                  Verifiquei o crédito correspondente no extrato Nubank PJ.
-                </label>
                 <div class="purchase-actions">
-                  <button class="primary-button" type="button" [disabled]="!confirmedPayment().has(purchase.id) || busyId() === purchase.id" (click)="confirmPayment(purchase)">
-                    {{ busyId() === purchase.id ? 'Processando...' : 'Confirmar recebimento' }}
+                  <button class="primary-button" type="button" [disabled]="busyId() === purchase.id" (click)="confirmPayment(purchase)">
+                    {{ busyId() === purchase.id ? 'Consultando...' : 'Consultar pagamento' }}
                   </button>
                   <button class="secondary-button" type="button" [disabled]="busyId() === purchase.id" (click)="cancelPurchase(purchase)">Cancelar reserva</button>
                 </div>

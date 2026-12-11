@@ -16,7 +16,6 @@ export class PurchaseReview {
   private readonly destroyRef = inject(DestroyRef);
 
   protected readonly purchases = signal<CompraAdmin[]>([]);
-  protected readonly confirmedPayment = signal<Set<number>>(new Set());
   protected readonly loading = signal(true);
   protected readonly busyId = signal<number | null>(null);
   protected readonly errorMessage = signal('');
@@ -42,16 +41,7 @@ export class PurchaseReview {
     return status === 'PAGA' ? 'Pagamento confirmado' : 'Aguardando pagamento';
   }
 
-  protected setPaymentChecked(id: number, event: Event): void {
-    const checked = (event.target as HTMLInputElement).checked;
-    const next = new Set(this.confirmedPayment());
-    if (checked) next.add(id);
-    else next.delete(id);
-    this.confirmedPayment.set(next);
-  }
-
   protected confirmPayment(purchase: CompraAdmin): void {
-    if (!this.confirmedPayment().has(purchase.id)) return;
     this.busyId.set(purchase.id);
     this.errorMessage.set('');
     this.notice.set('');
@@ -60,22 +50,20 @@ export class PurchaseReview {
       finalize(() => this.busyId.set(null)),
     ).subscribe({
       next: () => {
-        this.notice.set(`Reserva #${purchase.id} confirmada; veículo marcado como vendido.`);
-        this.confirmedPayment.update((checked) => {
-          const next = new Set(checked);
-          next.delete(purchase.id);
-          return next;
-        });
+        this.notice.set(`Pagamento da reserva #${purchase.id} sincronizado com o Mercado Pago.`);
         this.load();
       },
-      error: () => this.errorMessage.set('Não foi possível confirmar a reserva. Atualize a lista e confira o status.'),
+      error: (error: { status?: number }) => {
+        this.errorMessage.set(error.status === 409
+          ? 'O Mercado Pago ainda não confirmou o pagamento desta reserva.'
+          : 'Não foi possível consultar o pagamento. Atualize a lista e confira o status.');
+      },
     });
   }
 
   protected cancelPurchase(purchase: CompraAdmin): void {
     const confirmed = window.confirm(
-      'Confirme que você verificou o extrato Nubank e que o cliente foi avisado para não pagar. ' +
-      'Um QR Pix estático não pode ser revogado; qualquer pagamento posterior precisará ser tratado manualmente. Cancelar esta reserva?',
+      'O Mercado Pago cancelará a cobrança antes de liberar o veículo. Se o pagamento já tiver sido aprovado, a venda será concluída. Deseja continuar?',
     );
     if (!confirmed) return;
     this.busyId.set(purchase.id);
